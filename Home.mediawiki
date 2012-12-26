@@ -1,7 +1,7 @@
 ==Memory performance results ==
 {| class="wikitable sortable"
 |-
-! Model !! Best read bandwidth !! Best write bandwidth !! Best copy bandwidth !! Best 2-pass copy bandwidth !! 2-pass copy efficiency !! Random reads latency in 64MiB block
+! Model !! Best read bandwidth !! Best write bandwidth !! Best direct copy bandwidth !! Best 2-pass copy bandwidth !! 2-pass copy efficiency !! Random reads latency in 64MiB block
 |-
 | [[Samsung Chromebook XE303C12 (Exynos5250)]] || 4865.0 MB/s || 6068.8 MB/s || 3466.7 MB/s || 2667.8 MB/s !! ~77% || 159.3 ns
 |-
