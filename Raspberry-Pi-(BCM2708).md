@@ -16,25 +16,6 @@ tinymembench v0.2 (simple benchmark for memory throughput and latency)
 ==         brackets                                                     ==
 ==========================================================================
 
- C copy backwards                                     :     98.6 MB/s (0.9%)
-^C
-rpi tinymembench # ./tinymembench 
-tinymembench v0.2 (simple benchmark for memory throughput and latency)
-
-==========================================================================
-== Memory bandwidth tests                                               ==
-==                                                                      ==
-== Note 1: 1MB = 1000000 bytes                                          ==
-== Note 2: Results for 'copy' tests show how many bytes can be          ==
-==         copied per second (adding together read and writen           ==
-==         bytes would have provided twice higher numbers)              ==
-== Note 3: 2-pass copy means that we are using a small temporary buffer ==
-==         to first fetch data into it, and only then write it to the   ==
-==         destination (source -> L1 cache, L1 cache -> destination)    ==
-== Note 4: If sample standard deviation exceeds 0.1%, it is shown in    ==
-==         brackets                                                     ==
-==========================================================================
-
  C copy backwards                                     :     98.6 MB/s (0.5%)
  C copy                                               :    100.8 MB/s
  C copy prefetched (32 bytes step)                    :    202.8 MB/s
