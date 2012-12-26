@@ -11,6 +11,10 @@
 |-
 ! Hardware !! CPU clock frequency !! Best read bandwidth !! Best write bandwidth !! Best direct copy bandwidth !! Best 2-pass copy bandwidth !! 2-pass copy efficiency !! Random reads latency in 64MiB block
 |-
+| [[Raspberry Pi (BCM2708)]] (default) || 700 MHz || - || 1460 MB/s || 362 MB/s || 286 MB/s !! ~79% || 380.4 ns
+|-
+| [[Raspberry Pi (BCM2708)]] (disable_l2cache_writealloc=1) || 700 MHz || - || 1476 MB/s || 388 MB/s || 291 MB/s !! ~75% || 379.5 ns
+|-
 | [[Samsung Chromebook XE303C12 (Exynos5250)]] || 1700 MHz || 4865 MB/s || 6069 MB/s || 3467 MB/s || 2668 MB/s !! ~77% || 159.3 ns
 |-
 !colspan="8" | x86
