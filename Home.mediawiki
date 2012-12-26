@@ -5,7 +5,7 @@
 |-
 | [[Samsung Chromebook XE303C12 (Exynos5250)]] || 4865.0 MB/s || 6068.8 MB/s || 3466.7 MB/s || 2667.8 MB/s !! ~77% || 159.3 ns
 |-
-| [[Samsung N220 (Intel Atom N450)]] || - || 3030.6 MB/s || 1182.6 MB/s || 1202.3 MB/s !! ~102% || 169.0 ns
+| [[Samsung N220 (Intel Atom N450)]] || - || 3030.6 MB/s || 1182.6 MB/s (*) || 1202.3 MB/s !! ~102% || 169.0 ns
 |-
 | [[ThinkPad T61 (Intel Core2 T7300)]] || - || 3645.7 MB/s || 1366.1 MB/s (*) || 1311.7 MB/s !! ~96% || 104.9 ns
 |-
