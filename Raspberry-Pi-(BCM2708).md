@@ -188,3 +188,91 @@ block size : read access time (single random read / dual random read)
   33554432 :  344.5 ns  /   642.1 ns 
   67108864 :  379.5 ns  /   712.0 ns 
 </pre>
+
+**Setting disable_l2cache_writealloc=1 in config.txt and driving a 1920x1080-32@60Hz HDMI monitor**
+<pre>
+tinymembench v0.2 (simple benchmark for memory throughput and latency)
+
+==========================================================================
+== Memory bandwidth tests                                               ==
+==                                                                      ==
+== Note 1: 1MB = 1000000 bytes                                          ==
+== Note 2: Results for 'copy' tests show how many bytes can be          ==
+==         copied per second (adding together read and writen           ==
+==         bytes would have provided twice higher numbers)              ==
+== Note 3: 2-pass copy means that we are using a small temporary buffer ==
+==         to first fetch data into it, and only then write it to the   ==
+==         destination (source -> L1 cache, L1 cache -> destination)    ==
+== Note 4: If sample standard deviation exceeds 0.1%, it is shown in    ==
+==         brackets                                                     ==
+==========================================================================
+
+ C copy backwards                                     :    116.7 MB/s
+ C copy                                               :    123.0 MB/s
+ C copy prefetched (32 bytes step)                    :    272.9 MB/s
+ C copy prefetched (64 bytes step)                    :    273.1 MB/s
+ C 2-pass copy                                        :    118.2 MB/s
+ C 2-pass copy prefetched (32 bytes step)             :    218.3 MB/s
+ C 2-pass copy prefetched (64 bytes step)             :    218.2 MB/s
+ C fill                                               :    625.0 MB/s
+ ---
+ standard memcpy                                      :    191.1 MB/s
+ standard memset                                      :    624.8 MB/s
+ ---
+ ARM fill (STRD)                                      :    624.7 MB/s
+ ARM fill (STM with 8 registers)                      :    933.4 MB/s
+ ARM fill (STM with 4 registers)                      :   1194.3 MB/s
+ ARM copy prefetched (incr pld)                       :    332.7 MB/s
+ ARM copy prefetched (wrap pld)                       :    179.1 MB/s
+ ARM 2-pass copy prefetched (incr pld)                :    254.4 MB/s
+ ARM 2-pass copy prefetched (wrap pld)                :    197.2 MB/s
+
+==========================================================================
+== Memory latency test                                                  ==
+==                                                                      ==
+== Average time is measured for random memory accesses in the buffers   ==
+== of different sizes. The larger is the buffer, the more significant   ==
+== are relative contributions of TLB, L1/L2 cache misses and SDRAM      ==
+== accesses. For extremely large buffer sizes we are expecting to see   ==
+== page table walk with total 3 requests to SDRAM for almost every      ==
+== memory access (though 64MiB is not large enough to experience this   ==
+== effect to its fullest).                                              ==
+==                                                                      ==
+== Note 1: All the numbers are representing extra time, which needs to  ==
+==         be added to L1 cache latency. The cycle timings for L1 cache ==
+==         latency can be usually found in the processor documentation. ==
+== Note 1: Dual random read means that we are simultaneously performing ==
+==         two independent memory accesses at a time. In the case if    ==
+==         the memory subsystem can't handle multiple outstanding       ==
+==         requests, dual random read has the same timings as two       ==
+==         single reads performed one after another.                    ==
+==========================================================================
+
+block size : read access time (single random read / dual random read)
+         2 :    0.0 ns  /     0.0 ns 
+         4 :    0.0 ns  /     0.0 ns 
+         8 :    0.0 ns  /     0.0 ns 
+        16 :    0.0 ns  /     0.0 ns 
+        32 :    0.0 ns  /     0.0 ns 
+        64 :    0.0 ns  /     0.0 ns 
+       128 :    0.0 ns  /     0.0 ns 
+       256 :    0.0 ns  /     0.0 ns 
+       512 :    0.0 ns  /     0.0 ns 
+      1024 :    0.0 ns  /     0.0 ns 
+      2048 :    0.0 ns  /     0.0 ns 
+      4096 :    0.0 ns  /     0.0 ns 
+      8192 :    0.1 ns  /     0.1 ns 
+     16384 :    0.9 ns  /     1.5 ns 
+     32768 :   39.1 ns  /    62.9 ns 
+     65536 :   61.2 ns  /    87.5 ns 
+    131072 :   77.6 ns  /   103.6 ns 
+    262144 :  152.9 ns  /   238.8 ns 
+    524288 :  262.2 ns  /   458.0 ns 
+   1048576 :  316.3 ns  /   571.2 ns 
+   2097152 :  343.6 ns  /   629.5 ns 
+   4194304 :  357.3 ns  /   659.1 ns 
+   8388608 :  366.3 ns  /   678.2 ns 
+  16777216 :  373.4 ns  /   693.0 ns 
+  33554432 :  391.2 ns  /   728.0 ns 
+  67108864 :  432.0 ns  /   809.7 ns 
+</pre>
