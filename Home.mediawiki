@@ -11,11 +11,11 @@
 |-
 ! Hardware !! CPU clock frequency !! Best read bandwidth !! Best write bandwidth !! Best direct copy bandwidth !! Best 2-pass copy bandwidth !! 2-pass copy slowdown !! Random reads latency in 64MiB block
 |-
+| [[Nokia N900 (OMAP3430)]] || 600 MHz || 591 MB/s || 531 MB/s || 406 MB/s || 283 MB/s !! ~1.43x || 342.9 ns
+|-
 | [[Raspberry Pi (BCM2708)]] (default) || 700 MHz || - || 1460 MB/s || 362 MB/s || 286 MB/s !! ~1.27x || 380.4 ns
 |-
 | [[Raspberry Pi (BCM2708)]] (disable_l2cache_writealloc=1) || 700 MHz || - || 1476 MB/s || 388 MB/s || 291 MB/s !! ~1.33x || 379.5 ns
-|-
-| [[Nokia N900 (OMAP3430)]] || 600 MHz || 591 MB/s || 531 MB/s || 406 MB/s || 283 MB/s !! ~1.43x || 342.9 ns
 |-
 | [[Samsung Chromebook XE303C12 (Exynos5250)]] || 1700 MHz || 4865 MB/s || 6069 MB/s || 3467 MB/s || 2668 MB/s !! ~1.30x || 159.3 ns
 |-
