@@ -19,7 +19,7 @@
 |-
 | [[Mele A2000 (Allwinner A10)]], headless || 1000 MHz || 1326 MB/s || 1467 MB/s || 921 MB/s || 639 MB/s !! ~1.44x || 221.8 ns
 |-
-| [[Mele A2000 (Allwinner A10)]], driving 1920x1080-32@60Hz monitor || 1000 MHz || 1224 MB/s || 1040 MB/s (backwards) || 625 MB/s (backwards) || 521 MB/s !! ~1.20x || 221.1 ns
+| [[Mele A2000 (Allwinner A10)]], 1920x1080-32@60Hz monitor || 1000 MHz || 1224 MB/s || 1040 MB/s (backwards) || 625 MB/s (backwards) || 521 MB/s !! ~1.20x || 221.1 ns
 |-
 | [[Samsung Chromebook XE303C12 (Exynos5250)]] || 1700 MHz || 4865 MB/s || 6069 MB/s || 3467 MB/s || 2668 MB/s !! ~1.30x || 159.3 ns
 |-
