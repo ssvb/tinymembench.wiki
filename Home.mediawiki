@@ -3,13 +3,13 @@
 |-
 !colspan="8" | MIPS
 |-
-! Hardware !! CPU type and clock frequency !! Best read bandwidth !! Best write bandwidth !! Best direct copy bandwidth !! Best 2-pass copy bandwidth !! 2-pass copy slowdown !! Random reads latency in 64MiB block
+! Hardware !! CPU type and clock frequency !! Best read performance !! Best write performance !! Best direct copy performance !! Best 2-pass copy performance !! 2-pass copy slowdown !! Random reads latency in 64MiB block
 |-
 | [[Asus RT N16 (BCM4718)]] || MIPS74K 480 MHz || - || 797 MB/s || 356 MB/s || 255 MB/s !! ~1.40x || 554.9 ns
 |-
 !colspan="8" | ARM
 |-
-! Hardware !! CPU type and clock frequency !! Best read bandwidth !! Best write bandwidth !! Best direct copy bandwidth !! Best 2-pass copy bandwidth !! 2-pass copy slowdown !! Random reads latency in 64MiB block
+! Hardware !! CPU type and clock frequency !! Best read performance !! Best write performance !! Best direct copy performance !! Best 2-pass copy performance !! 2-pass copy slowdown !! Random reads latency in 64MiB block
 |-
 | [[Raspberry Pi (BCM2708)]] || ARM11 700 MHz || - || 1460 MB/s || 362 MB/s || 286 MB/s !! ~1.27x || 380.4 ns
 |-
@@ -33,7 +33,7 @@
 |-
 !colspan="8" | x86
 |-
-! Hardware !! CPU type and clock frequency !! Best read bandwidth !! Best write bandwidth !! Best direct copy bandwidth !! Best 2-pass copy bandwidth !! 2-pass copy slowdown !! Random reads latency in 64MiB block
+! Hardware !! CPU type and clock frequency !! Best read performance !! Best write performance !! Best direct copy performance !! Best 2-pass copy performance !! 2-pass copy slowdown !! Random reads latency in 64MiB block
 |-
 | [[Samsung N220 (Intel Atom N450)]] || Intel Atom 1667 MHz || - || 3031 MB/s || 1183 MB/s (without MOVNTDQ) || 1202 MB/s !! ~0.98x || 169.0 ns
 |-
