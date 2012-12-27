@@ -1,4 +1,23 @@
 <pre>
+system type             : Broadcom BCM4716 chip rev 1 pkg 10
+processor               : 0
+cpu model               : MIPS 74K V4.0
+BogoMIPS                : 238.20
+cpu MHz                 : 480
+wait instruction        : no
+microsecond timers      : yes
+tlb_entries             : 64
+extra interrupt vector  : no
+hardware watchpoint     : yes
+ASEs implemented        : mips16 dsp
+shadow register sets    : 1
+VCED exceptions         : not available
+VCEI exceptions         : not available
+
+unaligned_instructions  : 0
+</pre>
+
+<pre>
 tinymembench v0.2.9 (simple benchmark for memory throughput and latency)
 
 ==========================================================================
