@@ -17,9 +17,13 @@
 |-
 | [[Raspberry Pi (BCM2708)]] (disable_l2cache_writealloc=1) || 700 MHz || - || 1476 MB/s || 388 MB/s || 291 MB/s !! ~1.33x || 379.5 ns
 |-
-| [[Mele A2000 (Allwinner A10)]], headless || 1000 MHz || 1326 MB/s || 1467 MB/s || 921 MB/s || 639 MB/s !! ~1.44x || 221.8 ns
+| [[IGEPv2 board (DM3730)]], 1280x1024-32@57Hz monitor || 1000 MHz || 924 MB/s || 938 MB/s (backwards) || 395 MB/s || 392 MB/s !! ~1.01x || 259.2 ns
+|-
+| [[IGEPv2 board (DM3730)]], headless || 1000 MHz || 1125 MB/s || 1547 MB/s || 611 MB/s || 582 MB/s !! ~1.05x || 250.5 ns
 |-
 | [[Mele A2000 (Allwinner A10)]], 1920x1080-32@60Hz monitor || 1000 MHz || 1224 MB/s || 1040 MB/s (backwards) || 625 MB/s (backwards) || 521 MB/s !! ~1.20x || 221.1 ns
+|-
+| [[Mele A2000 (Allwinner A10)]], headless || 1000 MHz || 1326 MB/s || 1467 MB/s || 921 MB/s || 639 MB/s !! ~1.44x || 221.8 ns
 |-
 | [[Samsung Chromebook XE303C12 (Exynos5250)]] || 1700 MHz || 4865 MB/s || 6069 MB/s || 3467 MB/s || 2668 MB/s !! ~1.30x || 159.3 ns
 |-
