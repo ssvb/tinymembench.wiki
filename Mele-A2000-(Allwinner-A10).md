@@ -1,4 +1,19 @@
 <pre>
+Processor       : ARMv7 Processor rev 2 (v7l)
+BogoMIPS        : 1001.88
+Features        : swp half thumb fastmult vfp edsp neon vfpv3 
+CPU implementer : 0x41
+CPU architecture: 7
+CPU variant     : 0x3
+CPU part        : 0xc08
+CPU revision    : 2
+
+Hardware        : sun4i
+Revision        : 0000
+Serial          : 0000000000000000
+</pre>
+
+<pre>
 tinymembench v0.2 (simple benchmark for memory throughput and latency)
 
 ==========================================================================
