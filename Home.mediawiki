@@ -1,4 +1,4 @@
-== MIPS ==
+== Memory performance benchmark results ==
 {| class="wikitable sortable"
 |-
 !colspan="8" | MIPS
@@ -38,3 +38,4 @@
 | [[ThinkPad T61 (Intel Core2 T7300)]] || 2000 MHz || - || 3646 MB/s || 1366 MB/s (without MOVNTDQ) || 1312 MB/s !! ~1.04x || 104.9 ns
 |-
 |}
+* 2-pass copy means that we are using a small temporary buffer to first fetch data into it, and only then write it to the destination (source -> L1 cache, L1 cache -> destination)
