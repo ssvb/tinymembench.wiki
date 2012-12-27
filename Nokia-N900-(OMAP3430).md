@@ -1,4 +1,19 @@
 <pre>
+Processor       : ARMv7 Processor rev 3 (v7l)
+BogoMIPS        : 598.90
+Features        : swp half fastmult vfp edsp neon vfpv3 
+CPU implementer : 0x41
+CPU architecture: 7
+CPU variant     : 0x1
+CPU part        : 0xc08
+CPU revision    : 3
+
+Hardware        : Nokia RX-51 board
+Revision        : 2101
+Serial          : 0000000000000000
+</pre>
+
+<pre>
 tinymembench v0.2 (simple benchmark for memory throughput and latency)
 
 ==========================================================================
