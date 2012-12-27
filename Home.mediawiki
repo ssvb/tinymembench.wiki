@@ -21,11 +21,11 @@
 |-
 | [[IGEPv2 board (DM3730)]], 1280x1024-32@57Hz monitor || Cortex-A8 1000 MHz || 924 MB/s || 938 MB/s (backwards) || 395 MB/s || 392 MB/s !! ~1.01x || 259.2 ns
 |-
-| [[IGEPv2 board (DM3730)]], headless || Cortex-A8 1000 MHz || 1125 MB/s || 1547 MB/s || 611 MB/s || 582 MB/s !! ~1.05x || 250.5 ns
+| [[IGEPv2 board (DM3730)]] || Cortex-A8 1000 MHz || 1125 MB/s || 1547 MB/s || 611 MB/s || 582 MB/s !! ~1.05x || 250.5 ns
 |-
 | [[Mele A2000 (Allwinner A10)]], 1920x1080-32@60Hz monitor || Cortex-A8 1000 MHz || 1224 MB/s || 1040 MB/s (backwards) || 625 MB/s (backwards) || 521 MB/s !! ~1.20x || 221.1 ns
 |-
-| [[Mele A2000 (Allwinner A10)]], headless || Cortex-A8 1000 MHz || 1326 MB/s || 1467 MB/s || 921 MB/s || 639 MB/s !! ~1.44x || 221.8 ns
+| [[Mele A2000 (Allwinner A10)]] || Cortex-A8 1000 MHz || 1326 MB/s || 1467 MB/s || 921 MB/s || 639 MB/s !! ~1.44x || 221.8 ns
 |-
 | [[ODROID-X board (Exynos4412)]] || Cortex-A9 1400 MHz || 1900 MB/s || 2606 MB/s || 1146 MB/s || 932 MB/s !! ~1.23x || 163.1 ns
 |-
