@@ -27,10 +27,8 @@
 |-
 ! Hardware !! CPU clock frequency !! Best read bandwidth !! Best write bandwidth !! Best direct copy bandwidth !! Best 2-pass copy bandwidth !! 2-pass copy slowdown !! Random reads latency in 64MiB block
 |-
-| [[Samsung N220 (Intel Atom N450)]] || 1667 MHz || - || 3031 MB/s || 1183 MB/s (*) || 1202 MB/s !! ~0.98x || 169.0 ns
+| [[Samsung N220 (Intel Atom N450)]] || 1667 MHz || - || 3031 MB/s || 1183 MB/s (without MOVNTDQ) || 1202 MB/s !! ~0.98x || 169.0 ns
 |-
-| [[ThinkPad T61 (Intel Core2 T7300)]] || 2000 MHz || - || 3646 MB/s || 1366 MB/s (*) || 1312 MB/s !! ~1.04x || 104.9 ns
+| [[ThinkPad T61 (Intel Core2 T7300)]] || 2000 MHz || - || 3646 MB/s || 1366 MB/s (without MOVNTDQ) || 1312 MB/s !! ~1.04x || 104.9 ns
 |-
 |}
-
-(*) Not taking non-temporal copy into account for now
