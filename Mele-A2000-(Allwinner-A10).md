@@ -12,7 +12,7 @@ Hardware        : sun4i
 Revision        : 0000
 Serial          : 0000000000000000
 </pre>
-
+**2x16-bit DDR3 is clocked at 480MHz (up from the default 360MHz)** 
 <pre>
 tinymembench v0.2 (simple benchmark for memory throughput and latency)
 
