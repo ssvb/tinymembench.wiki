@@ -23,7 +23,9 @@
 |-
 | [[IGEPv2 board (DM3730)]] || Cortex-A8 1000 MHz || 1125 MB/s || 1547 MB/s || 611 MB/s || 582 MB/s !! ~1.05x || 250.5 ns
 |-
-| [[Mele A2000 (Allwinner A10)]], 1920x1080-32@60Hz monitor || Cortex-A8 1000 MHz || 1224 MB/s || 1040 MB/s (backwards) || 625 MB/s (backwards) || 521 MB/s !! ~1.20x || 221.1 ns
+| [[Mele A2000 (Allwinner A10)]], two 1920x1080-32@60Hz monitors || Cortex-A8 1000 MHz || 814 MB/s || 519 MB/s || 352 MB/s || 305 MB/s !! ~1.15x || 254.8 ns
+|-
+| [[Mele A2000 (Allwinner A10)]], one 1920x1080-32@60Hz monitor || Cortex-A8 1000 MHz || 1224 MB/s || 1040 MB/s (backwards) || 625 MB/s (backwards) || 521 MB/s !! ~1.20x || 221.1 ns
 |-
 | [[Mele A2000 (Allwinner A10)]] || Cortex-A8 1000 MHz || 1326 MB/s || 1467 MB/s || 921 MB/s || 639 MB/s !! ~1.44x || 221.8 ns
 |-
