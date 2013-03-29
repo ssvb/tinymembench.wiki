@@ -17,6 +17,8 @@
 |-
 | [[Nokia N900 (OMAP3430)]] || Cortex-A8 600 MHz || 591 MB/s || 531 MB/s || 406 MB/s || 283 MB/s !! ~1.43x || 342.9 ns
 |-
+| [[Allwinner-A13]] || Cortex-A8 1000 MHz || 856 MB/s || 1006 MB || 500 MB/s || 415 MB/s !! ~1.20x || 341.2 ns
+|-
 | [[IGEPv2 board (DM3730)]], 1280x1024-32@57Hz monitor || Cortex-A8 1000 MHz || 924 MB/s || 938 MB/s (backwards) || 395 MB/s || 392 MB/s !! ~1.01x || 259.2 ns
 |-
 | [[IGEPv2 board (DM3730)]] || Cortex-A8 1000 MHz || 1125 MB/s || 1547 MB/s || 611 MB/s || 582 MB/s !! ~1.05x || 250.5 ns
