@@ -22,6 +22,26 @@ Revision        : 0000
 Serial          : 00000000000000000000000000000000
 </pre>
 
+a10-meminfo-static 
+<pre>
+dram_clk          = 480
+dram_type         = 3
+dram_rank_num     = 1
+dram_chip_density = 4096
+dram_io_width     = 16
+dram_bus_width    = 32
+dram_cas          = 9
+dram_zq           = 0x7f
+dram_odt_en       = 0
+dram_tpr0         = 0x42d899b7
+dram_tpr1         = 0xa090
+dram_tpr2         = 0x22a00
+dram_tpr3         = 0x0
+dram_emr1         = 0x4
+dram_emr2         = 0x10
+dram_emr3         = 0x0
+</pre>
+
 <pre>
 tinymembench v0.2.9 (simple benchmark for memory throughput and latency)
 
