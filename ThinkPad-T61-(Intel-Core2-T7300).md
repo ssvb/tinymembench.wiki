@@ -53,7 +53,7 @@ power management:
 </pre>
 
 <pre>
-tinymembench v0.2 (simple benchmark for memory throughput and latency)
+tinymembench v0.3 (simple benchmark for memory throughput and latency)
 
 ==========================================================================
 == Memory bandwidth tests                                               ==
@@ -69,30 +69,30 @@ tinymembench v0.2 (simple benchmark for memory throughput and latency)
 ==         brackets                                                     ==
 ==========================================================================
 
- C copy backwards                                     :   1347.9 MB/s
- C copy                                               :   1348.3 MB/s
- C copy prefetched (32 bytes step)                    :   1359.6 MB/s
- C copy prefetched (64 bytes step)                    :   1359.7 MB/s
- C 2-pass copy                                        :   1260.3 MB/s
- C 2-pass copy prefetched (32 bytes step)             :   1284.3 MB/s
- C 2-pass copy prefetched (64 bytes step)             :   1283.7 MB/s
- C fill                                               :   1495.4 MB/s
+ C copy backwards                                     :   1344.7 MB/s
+ C copy                                               :   1345.3 MB/s
+ C copy prefetched (32 bytes step)                    :   1357.2 MB/s (0.4%)
+ C copy prefetched (64 bytes step)                    :   1357.0 MB/s
+ C 2-pass copy                                        :   1249.5 MB/s (0.3%)
+ C 2-pass copy prefetched (32 bytes step)             :   1270.2 MB/s (0.2%)
+ C 2-pass copy prefetched (64 bytes step)             :   1272.9 MB/s (0.3%)
+ C fill                                               :   1495.2 MB/s
  ---
- standard memcpy                                      :   1952.4 MB/s
- standard memset                                      :   3645.7 MB/s
+ standard memcpy                                      :   1951.2 MB/s
+ standard memset                                      :   3644.8 MB/s
  ---
- SSE2 copy                                            :   1366.1 MB/s
- SSE2 nontemporal copy                                :   1957.0 MB/s
- SSE2 copy prefetched (32 bytes step)                 :   1365.9 MB/s
- SSE2 copy prefetched (64 bytes step)                 :   1365.6 MB/s
- SSE2 nontemporal copy prefetched (32 bytes step)     :   1962.4 MB/s
- SSE2 nontemporal copy prefetched (64 bytes step)     :   1958.3 MB/s
- SSE2 2-pass copy                                     :   1295.9 MB/s
- SSE2 2-pass copy prefetched (32 bytes step)          :   1311.7 MB/s
- SSE2 2-pass copy prefetched (64 bytes step)          :   1311.7 MB/s
- SSE2 2-pass nontemporal copy                         :    969.4 MB/s
- SSE2 fill                                            :   1495.6 MB/s
- SSE2 nontemporal fill                                :   3645.8 MB/s
+ SSE2 copy                                            :   1363.9 MB/s
+ SSE2 nontemporal copy                                :   1957.1 MB/s
+ SSE2 copy prefetched (32 bytes step)                 :   1363.4 MB/s
+ SSE2 copy prefetched (64 bytes step)                 :   1363.5 MB/s
+ SSE2 nontemporal copy prefetched (32 bytes step)     :   1961.9 MB/s
+ SSE2 nontemporal copy prefetched (64 bytes step)     :   1957.8 MB/s
+ SSE2 2-pass copy                                     :   1283.8 MB/s (0.1%)
+ SSE2 2-pass copy prefetched (32 bytes step)          :   1303.2 MB/s (0.3%)
+ SSE2 2-pass copy prefetched (64 bytes step)          :   1300.1 MB/s (0.2%)
+ SSE2 2-pass nontemporal copy                         :    968.8 MB/s
+ SSE2 fill                                            :   1495.2 MB/s
+ SSE2 nontemporal fill                                :   3645.2 MB/s
 
 ==========================================================================
 == Memory latency test                                                  ==
@@ -101,45 +101,55 @@ tinymembench v0.2 (simple benchmark for memory throughput and latency)
 == of different sizes. The larger is the buffer, the more significant   ==
 == are relative contributions of TLB, L1/L2 cache misses and SDRAM      ==
 == accesses. For extremely large buffer sizes we are expecting to see   ==
-== page table walk with total 3 requests to SDRAM for almost every      ==
-== memory access (though 64MiB is not large enough to experience this   ==
-== effect to its fullest).                                              ==
+== page table walk with several requests to SDRAM for almost every      ==
+== memory access (though 64MiB is not nearly large enough to experience ==
+== this effect to its fullest).                                         ==
 ==                                                                      ==
 == Note 1: All the numbers are representing extra time, which needs to  ==
 ==         be added to L1 cache latency. The cycle timings for L1 cache ==
 ==         latency can be usually found in the processor documentation. ==
-== Note 1: Dual random read means that we are simultaneously performing ==
+== Note 2: Dual random read means that we are simultaneously performing ==
 ==         two independent memory accesses at a time. In the case if    ==
 ==         the memory subsystem can't handle multiple outstanding       ==
 ==         requests, dual random read has the same timings as two       ==
 ==         single reads performed one after another.                    ==
 ==========================================================================
 
-block size : read access time (single random read / dual random read)
-         2 :    0.0 ns  /     0.0 ns 
-         4 :    0.0 ns  /     0.0 ns 
-         8 :    0.0 ns  /     0.0 ns 
-        16 :    0.0 ns  /     0.0 ns 
-        32 :    0.0 ns  /     0.0 ns 
-        64 :    0.0 ns  /     0.0 ns 
-       128 :    0.0 ns  /     0.0 ns 
-       256 :    0.0 ns  /     0.0 ns 
-       512 :    0.0 ns  /     0.0 ns 
-      1024 :    0.0 ns  /     0.0 ns 
-      2048 :    0.0 ns  /     0.0 ns 
-      4096 :    0.0 ns  /     0.0 ns 
-      8192 :    0.0 ns  /     0.0 ns 
-     16384 :    0.0 ns  /     0.0 ns 
-     32768 :    0.0 ns  /     0.0 ns 
-     65536 :    2.8 ns  /     4.3 ns 
-    131072 :    4.6 ns  /     6.3 ns 
-    262144 :    5.3 ns  /     6.7 ns 
-    524288 :    5.4 ns  /     6.6 ns 
-   1048576 :    5.5 ns  /     6.5 ns 
-   2097152 :    5.5 ns  /     6.5 ns 
-   4194304 :    8.1 ns  /    11.4 ns 
-   8388608 :   58.2 ns  /    88.4 ns 
-  16777216 :   84.8 ns  /   113.3 ns 
-  33554432 :   98.1 ns  /   122.4 ns 
-  67108864 :  104.9 ns  /   126.6 ns 
+block size : single random read / dual random read, [MADV_NOHUGEPAGE]
+      1024 :    0.0 ns          /     0.0 ns 
+      2048 :    0.0 ns          /     0.0 ns 
+      4096 :    0.0 ns          /     0.0 ns 
+      8192 :    0.0 ns          /     0.0 ns 
+     16384 :    0.0 ns          /     0.0 ns 
+     32768 :    0.0 ns          /     0.0 ns 
+     65536 :    2.8 ns          /     4.6 ns 
+    131072 :    4.7 ns          /     6.6 ns 
+    262144 :    5.6 ns          /     7.4 ns 
+    524288 :    6.1 ns          /     7.9 ns 
+   1048576 :    6.4 ns          /     8.1 ns 
+   2097152 :    8.5 ns          /    11.1 ns 
+   4194304 :   11.6 ns          /    15.5 ns 
+   8388608 :   64.1 ns          /    99.3 ns 
+  16777216 :   91.0 ns          /   129.3 ns 
+  33554432 :  105.2 ns          /   141.9 ns 
+  67108864 :  112.6 ns          /   148.1 ns 
+
+block size : single random read / dual random read, [MADV_HUGEPAGE]
+      1024 :    0.0 ns          /     0.0 ns 
+      2048 :    0.0 ns          /     0.0 ns 
+      4096 :    0.0 ns          /     0.0 ns 
+      8192 :    0.0 ns          /     0.0 ns 
+     16384 :    0.0 ns          /     0.0 ns 
+     32768 :    0.0 ns          /     0.0 ns 
+     65536 :    2.8 ns          /     4.6 ns 
+    131072 :    4.2 ns          /     6.1 ns 
+    262144 :    4.9 ns          /     6.6 ns 
+    524288 :    5.2 ns          /     6.9 ns 
+   1048576 :    5.4 ns          /     7.0 ns 
+   2097152 :    5.4 ns          /     7.1 ns 
+   4194304 :    6.9 ns          /     7.8 ns 
+   8388608 :   58.4 ns          /    88.8 ns 
+  16777216 :   84.9 ns          /   113.8 ns 
+  33554432 :   98.2 ns          /   123.0 ns 
+  67108864 :  104.8 ns          /   126.6 ns 
 </pre>
