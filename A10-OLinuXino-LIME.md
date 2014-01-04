@@ -1,6 +1,7 @@
 Note: Actually only simulated using cubieboard1 so far, but with u-boot patched to use lime dram settings (16-bit dram bus width). The display is blanked in order to eliminate the memory bandwidth drain caused by framebuffer scanout.
 
-```# echo 1 > /sys/devices/platform/disp/graphics/fb0/blank
+```
+# echo 1 > /sys/devices/platform/disp/graphics/fb0/blank
 # cpufreq-set -g performance
 
 # a10-meminfo
@@ -40,7 +41,8 @@ Serial		: 0000000000000000
 ```
 
 
-```tinymembench v0.3.9 (simple benchmark for memory throughput and latency)
+```
+tinymembench v0.3.9 (simple benchmark for memory throughput and latency)
 
 ==========================================================================
 == Memory bandwidth tests                                               ==
