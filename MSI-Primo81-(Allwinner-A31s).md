@@ -1,21 +1,22 @@
 <pre>
-Processor	: ARMv7 Processor rev 3 (v7l)
-processor	: 0
-BogoMIPS	: 47.99
+Processor       : ARMv7 Processor rev 3 (v7l)
+processor       : 0
+BogoMIPS        : 47.99
 
-processor	: 2
-BogoMIPS	: 48.00
+processor       : 2
+BogoMIPS        : 48.00
 
-Features	: swp half thumb fastmult vfp edsp thumbee neon vfpv3 tls vfpv4 idiva idivt 
-CPU implementer	: 0x41
+Features        : swp half thumb fastmult vfp edsp thumbee neon vfpv3 tls vfpv4 idiva 
+idivt 
+CPU implementer : 0x41
 CPU architecture: 7
-CPU variant	: 0x0
-CPU part	: 0xc07
-CPU revision	: 3
+CPU variant     : 0x0
+CPU part        : 0xc07
+CPU revision    : 3
 
-Hardware	: sun6i
-Revision	: 000b
-Serial		: 51425216353442430f000134cd6b0107
+Hardware        : sun6i
+Revision        : 000b
+Serial          : 51425216353442430f000134cd6b0107
 </pre>
 
 <pre>
