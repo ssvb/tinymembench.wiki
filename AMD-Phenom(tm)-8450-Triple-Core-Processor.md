@@ -1,3 +1,12 @@
+DDR2-800, dual channel memory (4GB)
+
+BIOS settings:
+<pre>
+Bank Interleving [Auto]
+Power Down Enable [Disabled]
+</pre>
+
+/proc/cpuinfo
 <pre>
 processor       : 0
 vendor_id       : AuthenticAMD
@@ -98,32 +107,32 @@ tinymembench v0.3.9 (simple benchmark for memory throughput and latency)
 ==         brackets                                                     ==
 ==========================================================================
 
- C copy backwards                                     :   1779.6 MB/s
- C copy                                               :   1784.5 MB/s
- C copy prefetched (32 bytes step)                    :   1830.1 MB/s
- C copy prefetched (64 bytes step)                    :   1830.6 MB/s
- C 2-pass copy                                        :   1642.0 MB/s
- C 2-pass copy prefetched (32 bytes step)             :   1692.9 MB/s
- C 2-pass copy prefetched (64 bytes step)             :   1692.7 MB/s
- C fill                                               :   2976.7 MB/s
+ C copy backwards                                     :   1993.6 MB/s
+ C copy                                               :   2007.9 MB/s
+ C copy prefetched (32 bytes step)                    :   2037.3 MB/s
+ C copy prefetched (64 bytes step)                    :   2037.0 MB/s
+ C 2-pass copy                                        :   1766.9 MB/s
+ C 2-pass copy prefetched (32 bytes step)             :   1826.4 MB/s
+ C 2-pass copy prefetched (64 bytes step)             :   1826.4 MB/s
+ C fill                                               :   3242.9 MB/s
  ---
- standard memcpy                                      :   1778.1 MB/s
- standard memset                                      :   2976.9 MB/s
+ standard memcpy                                      :   2010.4 MB/s
+ standard memset                                      :   3261.6 MB/s
  ---
- MOVSB copy                                           :   1782.1 MB/s
- MOVSD copy                                           :   1782.3 MB/s
- SSE2 copy                                            :   1767.6 MB/s
- SSE2 nontemporal copy                                :   2901.0 MB/s
- SSE2 copy prefetched (32 bytes step)                 :   1797.7 MB/s
- SSE2 copy prefetched (64 bytes step)                 :   1788.1 MB/s
- SSE2 nontemporal copy prefetched (32 bytes step)     :   3228.6 MB/s
- SSE2 nontemporal copy prefetched (64 bytes step)     :   3249.5 MB/s
- SSE2 2-pass copy                                     :   1614.1 MB/s
- SSE2 2-pass copy prefetched (32 bytes step)          :   1703.2 MB/s
- SSE2 2-pass copy prefetched (64 bytes step)          :   1720.4 MB/s
- SSE2 2-pass nontemporal copy                         :   1000.8 MB/s
- SSE2 fill                                            :   2982.1 MB/s
- SSE2 nontemporal fill                                :   4481.7 MB/s
+ MOVSB copy                                           :   2004.0 MB/s
+ MOVSD copy                                           :   2003.9 MB/s
+ SSE2 copy                                            :   2000.6 MB/s
+ SSE2 nontemporal copy                                :   3196.2 MB/s
+ SSE2 copy prefetched (32 bytes step)                 :   1998.1 MB/s
+ SSE2 copy prefetched (64 bytes step)                 :   1986.1 MB/s
+ SSE2 nontemporal copy prefetched (32 bytes step)     :   3545.9 MB/s
+ SSE2 nontemporal copy prefetched (64 bytes step)     :   3562.0 MB/s
+ SSE2 2-pass copy                                     :   1743.6 MB/s
+ SSE2 2-pass copy prefetched (32 bytes step)          :   1837.9 MB/s
+ SSE2 2-pass copy prefetched (64 bytes step)          :   1857.5 MB/s
+ SSE2 2-pass nontemporal copy                         :   1050.6 MB/s
+ SSE2 fill                                            :   3271.3 MB/s
+ SSE2 nontemporal fill                                :   4475.5 MB/s
 
 ==========================================================================
 == Memory latency test                                                  ==
@@ -155,15 +164,15 @@ block size : single random read / dual random read, [MADV_NOHUGEPAGE]
      32768 :    0.0 ns          /     0.0 ns 
      65536 :    0.0 ns          /     0.0 ns 
     131072 :    2.2 ns          /     4.2 ns 
-    262144 :    3.9 ns          /     6.8 ns 
-    524288 :    5.8 ns          /     9.8 ns 
-   1048576 :   13.3 ns          /    20.2 ns 
-   2097152 :   19.2 ns          /    26.9 ns 
-   4194304 :   58.0 ns          /    84.3 ns 
-   8388608 :   87.4 ns          /   114.5 ns 
-  16777216 :  102.8 ns          /   126.2 ns 
-  33554432 :  111.5 ns          /   132.6 ns 
-  67108864 :  120.2 ns          /   141.7 ns 
+    262144 :    3.8 ns          /     6.8 ns 
+    524288 :    5.3 ns          /     9.0 ns 
+   1048576 :   13.0 ns          /    20.0 ns 
+   2097152 :   18.1 ns          /    24.9 ns 
+   4194304 :   50.3 ns          /    72.3 ns 
+   8388608 :   73.4 ns          /    99.3 ns 
+  16777216 :   85.5 ns          /   111.7 ns 
+  33554432 :   92.7 ns          /   119.4 ns 
+  67108864 :  100.1 ns          /   130.7 ns 
 
 block size : single random read / dual random read, [MADV_HUGEPAGE]
       1024 :    0.0 ns          /     0.0 ns 
@@ -177,10 +186,10 @@ block size : single random read / dual random read, [MADV_HUGEPAGE]
     262144 :    3.3 ns          /     6.0 ns 
     524288 :    3.8 ns          /     6.8 ns 
    1048576 :   11.1 ns          /    17.3 ns 
-   2097152 :   15.5 ns          /    21.7 ns 
-   4194304 :   44.6 ns          /    66.8 ns 
-   8388608 :   68.1 ns          /    92.0 ns 
-  16777216 :   80.0 ns          /   100.2 ns 
-  33554432 :   86.0 ns          /   102.9 ns 
-  67108864 :   89.3 ns          /   104.7 ns 
+   2097152 :   15.8 ns          /    21.8 ns 
+   4194304 :   38.9 ns          /    57.3 ns 
+   8388608 :   57.8 ns          /    77.1 ns 
+  16777216 :   67.4 ns          /    83.8 ns 
+  33554432 :   72.2 ns          /    86.2 ns 
+  67108864 :   74.6 ns          /    87.2 ns 
 </pre>
