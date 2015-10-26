@@ -1,4 +1,5 @@
 CPU clock frequency is 2GHz, hosting at https://www.runabove.com/armcloud.xml
+Page size = 65536
 
 <pre>
 processor	: 0 [nid: 0]
