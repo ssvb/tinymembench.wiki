@@ -175,7 +175,7 @@ block size : single random read / dual random read
   67108864 :  410.4 ns          /   770.0 ns 
 </pre>
 
-### Overclocked, running custom-compiled kernel 4.1.15
+### Overclocked, running custom-compiled kernel 4.1.15, with 1920x1080-32@60Hz HDMI monitor connected
 cpuinfo:
 ```plain
 processor       : 0
