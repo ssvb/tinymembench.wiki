@@ -175,7 +175,7 @@ block size : single random read / dual random read
   67108864 :  410.4 ns          /   770.0 ns 
 </pre>
 
-### Overclocked, running custom-compiled kernel 4.1.15, with 1920x1080-32@60Hz HDMI monitor connected
+#### Overclocked, running custom-compiled kernel 4.1.15
 cpuinfo:
 ```plain
 processor       : 0
@@ -201,7 +201,7 @@ avoid_pwm_pll=1
 over_voltage=6
 over_voltage_sdram=6
 ```
-Results:
+Results with 1920x1080-32@60Hz HDMI monitor connected:
 ```plain
 tinymembench v0.3.9 (simple benchmark for memory throughput and latency)
 
@@ -280,4 +280,85 @@ block size : single random read / dual random read
   16777216 :  215.2 ns          /   403.4 ns
   33554432 :  218.3 ns          /   410.6 ns
   67108864 :  246.3 ns          /   466.5 ns
+```
+
+Results with no monitor connected and just minimal framebuffer
+```plain
+tinymembench v0.3.9 (simple benchmark for memory throughput and latency)
+
+==========================================================================
+== Memory bandwidth tests                                               ==
+==                                                                      ==
+== Note 1: 1MB = 1000000 bytes                                          ==
+== Note 2: Results for 'copy' tests show how many bytes can be          ==
+==         copied per second (adding together read and writen           ==
+==         bytes would have provided twice higher numbers)              ==
+== Note 3: 2-pass copy means that we are using a small temporary buffer ==
+==         to first fetch data into it, and only then write it to the   ==
+==         destination (source -> L1 cache, L1 cache -> destination)    ==
+== Note 4: If sample standard deviation exceeds 0.1%, it is shown in    ==
+==         brackets                                                     ==
+==========================================================================
+
+ C copy backwards                                     :    228.8 MB/s (14.4%)
+ C copy                                               :    236.8 MB/s
+ C copy prefetched (32 bytes step)                    :    591.7 MB/s
+ C copy prefetched (64 bytes step)                    :    591.5 MB/s
+ C 2-pass copy                                        :    224.0 MB/s
+ C 2-pass copy prefetched (32 bytes step)             :    397.0 MB/s
+ C 2-pass copy prefetched (64 bytes step)             :    397.0 MB/s
+ C fill                                               :   1158.0 MB/s
+ ---
+ standard memcpy                                      :    336.2 MB/s
+ standard memset                                      :   1158.1 MB/s
+ ---
+ VFP copy                                             :    273.6 MB/s
+ VFP 2-pass copy                                      :    237.4 MB/s
+ ARM fill (STRD)                                      :   1158.0 MB/s
+ ARM fill (STM with 8 registers)                      :   1934.4 MB/s
+ ARM fill (STM with 4 registers)                      :   2257.4 MB/s
+ ARM copy prefetched (incr pld)                       :    540.4 MB/s
+ ARM copy prefetched (wrap pld)                       :    314.4 MB/s
+ ARM 2-pass copy prefetched (incr pld)                :    472.5 MB/s
+ ARM 2-pass copy prefetched (wrap pld)                :    360.9 MB/s
+
+==========================================================================
+== Memory latency test                                                  ==
+==                                                                      ==
+== Average time is measured for random memory accesses in the buffers   ==
+== of different sizes. The larger is the buffer, the more significant   ==
+== are relative contributions of TLB, L1/L2 cache misses and SDRAM      ==
+== accesses. For extremely large buffer sizes we are expecting to see   ==
+== page table walk with several requests to SDRAM for almost every      ==
+== memory access (though 64MiB is not nearly large enough to experience ==
+== this effect to its fullest).                                         ==
+==                                                                      ==
+== Note 1: All the numbers are representing extra time, which needs to  ==
+==         be added to L1 cache latency. The cycle timings for L1 cache ==
+==         latency can be usually found in the processor documentation. ==
+== Note 2: Dual random read means that we are simultaneously performing ==
+==         two independent memory accesses at a time. In the case if    ==
+==         the memory subsystem can't handle multiple outstanding       ==
+==         requests, dual random read has the same timings as two       ==
+==         single reads performed one after another.                    ==
+==========================================================================
+
+block size : single random read / dual random read
+      1024 :    0.0 ns          /     0.0 ns
+      2048 :    0.0 ns          /     0.0 ns
+      4096 :    0.0 ns          /     0.0 ns
+      8192 :    0.0 ns          /     0.0 ns
+     16384 :    0.6 ns          /     1.0 ns
+     32768 :   17.0 ns          /    27.6 ns
+     65536 :   28.1 ns          /    40.2 ns
+    131072 :   36.4 ns          /    49.0 ns
+    262144 :   84.4 ns          /   136.7 ns
+    524288 :  143.4 ns          /   254.2 ns
+   1048576 :  173.1 ns          /   316.0 ns
+   2097152 :  188.1 ns          /   347.8 ns
+   4194304 :  195.7 ns          /   364.0 ns
+   8388608 :  199.8 ns          /   372.9 ns
+  16777216 :  203.7 ns          /   381.0 ns
+  33554432 :  216.8 ns          /   407.2 ns
+  67108864 :  244.3 ns          /   462.5 ns
 ```
