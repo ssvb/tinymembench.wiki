@@ -137,3 +137,11 @@ block size : single random read / dual random read, [MADV_HUGEPAGE]
   33554432 :  174.4 ns          /   207.2 ns 
   67108864 :  175.7 ns          /   207.6 ns 
 </pre>
+
+Uncached reads benchmark (-DBENCH_FRAMEBUFFER build)
+<pre>
+(*) using framebuffer as the source buffer (size=16588800)
+ NEON copy                                            :     45.5 MB/s
+ VFP copy                                             :    330.9 MB/s
+ ARM copy prefetched (incr pld)                       :    155.3 MB/s
+</pre>
