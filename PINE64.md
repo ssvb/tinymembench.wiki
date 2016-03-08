@@ -1,3 +1,5 @@
+ARM Cortex-A53 @1152MHz, DDR3 @672MHz
+
 <pre>
 Processor	: AArch64 Processor rev 4 (aarch64)
 processor	: 0
