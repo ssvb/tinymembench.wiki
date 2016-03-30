@@ -53,7 +53,7 @@ power management:
 </pre>
 
 <pre>
-tinymembench v0.3 (simple benchmark for memory throughput and latency)
+tinymembench v0.4 (simple benchmark for memory throughput and latency)
 
 ==========================================================================
 == Memory bandwidth tests                                               ==
@@ -69,30 +69,62 @@ tinymembench v0.3 (simple benchmark for memory throughput and latency)
 ==         brackets                                                     ==
 ==========================================================================
 
- C copy backwards                                     :   1165.2 MB/s
- C copy                                               :   1165.5 MB/s
- C copy prefetched (32 bytes step)                    :    997.7 MB/s
- C copy prefetched (64 bytes step)                    :    997.5 MB/s
- C 2-pass copy                                        :   1190.1 MB/s
- C 2-pass copy prefetched (32 bytes step)             :    879.0 MB/s
- C 2-pass copy prefetched (64 bytes step)             :    879.0 MB/s
- C fill                                               :   1522.5 MB/s
+ C copy backwards                                     :   1197.1 MB/s
+ C copy backwards (32 byte blocks)                    :   1196.3 MB/s
+ C copy backwards (64 byte blocks)                    :   1196.5 MB/s
+ C copy                                               :   1195.6 MB/s
+ C copy prefetched (32 bytes step)                    :   1015.3 MB/s
+ C copy prefetched (64 bytes step)                    :   1019.8 MB/s
+ C 2-pass copy                                        :   1216.6 MB/s
+ C 2-pass copy prefetched (32 bytes step)             :    881.9 MB/s
+ C 2-pass copy prefetched (64 bytes step)             :    886.0 MB/s
+ C fill                                               :   1552.9 MB/s
+ C fill (shuffle within 16 byte blocks)               :   1553.6 MB/s (0.1%)
+ C fill (shuffle within 32 byte blocks)               :   1554.5 MB/s
+ C fill (shuffle within 64 byte blocks)               :   1553.3 MB/s
  ---
- standard memcpy                                      :   1651.0 MB/s (0.2%)
- standard memset                                      :   3029.3 MB/s
+ standard memcpy                                      :   1664.4 MB/s (0.2%)
+ standard memset                                      :   3032.9 MB/s
  ---
- SSE2 copy                                            :   1164.6 MB/s
- SSE2 nontemporal copy                                :   1566.1 MB/s
- SSE2 copy prefetched (32 bytes step)                 :   1068.3 MB/s
- SSE2 copy prefetched (64 bytes step)                 :   1068.8 MB/s
- SSE2 nontemporal copy prefetched (32 bytes step)     :   1456.5 MB/s (0.2%)
- SSE2 nontemporal copy prefetched (64 bytes step)     :   1454.4 MB/s (0.4%)
- SSE2 2-pass copy                                     :   1184.9 MB/s
- SSE2 2-pass copy prefetched (32 bytes step)          :    982.7 MB/s
- SSE2 2-pass copy prefetched (64 bytes step)          :    984.7 MB/s
- SSE2 2-pass nontemporal copy                         :    805.9 MB/s (0.2%)
- SSE2 fill                                            :   1523.4 MB/s
- SSE2 nontemporal fill                                :   3029.2 MB/s
+ MOVSB copy                                           :   1045.0 MB/s
+ MOVSD copy                                           :   1045.3 MB/s
+ SSE2 copy                                            :   1193.0 MB/s
+ SSE2 nontemporal copy                                :   1602.2 MB/s
+ SSE2 copy prefetched (32 bytes step)                 :   1083.8 MB/s
+ SSE2 copy prefetched (64 bytes step)                 :   1084.9 MB/s
+ SSE2 nontemporal copy prefetched (32 bytes step)     :   1471.4 MB/s (0.3%)
+ SSE2 nontemporal copy prefetched (64 bytes step)     :   1457.4 MB/s (0.5%)
+ SSE2 2-pass copy                                     :   1210.9 MB/s
+ SSE2 2-pass copy prefetched (32 bytes step)          :    993.7 MB/s
+ SSE2 2-pass copy prefetched (64 bytes step)          :    995.6 MB/s
+ SSE2 2-pass nontemporal copy                         :    802.4 MB/s (0.4%)
+ SSE2 fill                                            :   1554.0 MB/s
+ SSE2 nontemporal fill                                :   3033.4 MB/s
+
+==========================================================================
+== Framebuffer read tests.                                              ==
+==                                                                      ==
+== Many ARM devices use a part of the system memory as the framebuffer, ==
+== typically mapped as uncached but with write-combining enabled.       ==
+== Writes to such framebuffers are quite fast, but reads are much       ==
+== slower and very sensitive to the alignment and the selection of      ==
+== CPU instructions which are used for accessing memory.                ==
+==                                                                      ==
+== Many x86 systems allocate the framebuffer in the GPU memory,         ==
+== accessible for the CPU via a relatively slow PCI-E bus. Moreover,    ==
+== PCI-E is asymmetric and handles reads a lot worse than writes.       ==
+==                                                                      ==
+== If uncached framebuffer reads are reasonably fast (at least 100 MB/s ==
+== or preferably >300 MB/s), then using the shadow framebuffer layer    ==
+== is not necessary in Xorg DDX drivers, resulting in a nice overall    ==
+== performance improvement. For example, the xf86-video-fbturbo DDX     ==
+== uses this trick.                                                     ==
+==========================================================================
+
+ MOVSD copy (from framebuffer)                        :    102.3 MB/s (0.4%)
+ MOVSD 2-pass copy (from framebuffer)                 :     97.7 MB/s
+ SSE2 copy (from framebuffer)                         :    102.4 MB/s (0.2%)
+ SSE2 2-pass copy (from framebuffer)                  :     98.9 MB/s
 
 ==========================================================================
 == Memory latency test                                                  ==
@@ -121,18 +153,18 @@ block size : single random read / dual random read, [MADV_NOHUGEPAGE]
       4096 :    0.0 ns          /     0.0 ns 
       8192 :    0.0 ns          /     0.0 ns 
      16384 :    0.0 ns          /     0.0 ns 
-     32768 :    1.8 ns          /     3.7 ns 
+     32768 :    1.8 ns          /     3.6 ns 
      65536 :    4.5 ns          /     9.1 ns 
     131072 :    8.0 ns          /    16.0 ns 
     262144 :    9.8 ns          /    19.5 ns 
-    524288 :   17.1 ns          /    34.2 ns 
-   1048576 :   73.5 ns          /   146.6 ns 
-   2097152 :  102.3 ns          /   202.3 ns 
-   4194304 :  117.9 ns          /   232.4 ns 
-   8388608 :  126.5 ns          /   249.6 ns 
-  16777216 :  132.1 ns          /   261.0 ns 
-  33554432 :  142.4 ns          /   281.7 ns 
-  67108864 :  170.3 ns          /   338.0 ns 
+    524288 :   16.7 ns          /    33.1 ns 
+   1048576 :   72.9 ns          /   145.3 ns 
+   2097152 :  101.6 ns          /   200.9 ns 
+   4194304 :  117.1 ns          /   230.8 ns 
+   8388608 :  125.8 ns          /   247.9 ns 
+  16777216 :  131.5 ns          /   259.8 ns 
+  33554432 :  140.2 ns          /   277.1 ns 
+  67108864 :  169.5 ns          /   336.6 ns 
 
 block size : single random read / dual random read, [MADV_HUGEPAGE]
       1024 :    0.0 ns          /     0.0 ns 
@@ -140,16 +172,16 @@ block size : single random read / dual random read, [MADV_HUGEPAGE]
       4096 :    0.0 ns          /     0.0 ns 
       8192 :    0.0 ns          /     0.0 ns 
      16384 :    0.0 ns          /     0.0 ns 
-     32768 :    1.8 ns          /     3.7 ns 
+     32768 :    1.8 ns          /     3.6 ns 
      65536 :    4.5 ns          /     9.1 ns 
     131072 :    8.0 ns          /    16.0 ns 
     262144 :    9.8 ns          /    19.5 ns 
-    524288 :   11.7 ns          /    23.3 ns 
-   1048576 :   65.3 ns          /   131.3 ns 
-   2097152 :   91.7 ns          /   183.3 ns 
-   4194304 :  104.8 ns          /   208.2 ns 
-   8388608 :  111.3 ns          /   220.6 ns 
-  16777216 :  114.5 ns          /   226.7 ns 
-  33554432 :  125.7 ns          /   251.9 ns 
-  67108864 :  131.2 ns          /   264.8 ns 
+    524288 :   11.2 ns          /    22.4 ns 
+   1048576 :   64.7 ns          /   130.0 ns 
+   2097152 :   91.2 ns          /   182.1 ns 
+   4194304 :  104.2 ns          /   207.1 ns 
+   8388608 :  110.5 ns          /   219.2 ns 
+  16777216 :  113.7 ns          /   225.2 ns 
+  33554432 :  124.6 ns          /   250.3 ns 
+  67108864 :  129.9 ns          /   263.4 ns 
 </pre>
