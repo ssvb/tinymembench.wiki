@@ -14,7 +14,7 @@ Serial          : 0000000000000000
 </pre>
 
 <pre>
-tinymembench v0.2 (simple benchmark for memory throughput and latency)
+tinymembench v0.4 (simple benchmark for memory throughput and latency)
 
 ==========================================================================
 == Memory bandwidth tests                                               ==
@@ -30,45 +30,55 @@ tinymembench v0.2 (simple benchmark for memory throughput and latency)
 ==         brackets                                                     ==
 ==========================================================================
 
- C copy backwards                                     :    286.3 MB/s
- C copy                                               :    275.7 MB/s
- C copy prefetched (32 bytes step)                    :    509.1 MB/s
- C copy prefetched (64 bytes step)                    :    509.1 MB/s (2.0%)
- C 2-pass copy                                        :    253.6 MB/s
- C 2-pass copy prefetched (32 bytes step)             :    489.5 MB/s (1.4%)
- C 2-pass copy prefetched (64 bytes step)             :    489.3 MB/s (1.5%)
- C fill                                               :   1545.7 MB/s
+ C copy backwards                                     :    287.8 MB/s (1.3%)
+ C copy backwards (32 byte blocks)                    :    277.6 MB/s (1.2%)
+ C copy backwards (64 byte blocks)                    :    277.6 MB/s
+ C copy                                               :    276.4 MB/s (0.3%)
+ C copy prefetched (32 bytes step)                    :    503.0 MB/s
+ C copy prefetched (64 bytes step)                    :    499.5 MB/s
+ C 2-pass copy                                        :    240.6 MB/s
+ C 2-pass copy prefetched (32 bytes step)             :    429.9 MB/s
+ C 2-pass copy prefetched (64 bytes step)             :    434.3 MB/s
+ C fill                                               :   1551.3 MB/s
+ C fill (shuffle within 16 byte blocks)               :   1551.4 MB/s
+ C fill (shuffle within 32 byte blocks)               :   1548.2 MB/s
+ C fill (shuffle within 64 byte blocks)               :   1378.8 MB/s
  ---
- standard memcpy                                      :    420.5 MB/s
- standard memset                                      :   1546.0 MB/s
+ standard memcpy                                      :    421.5 MB/s
+ standard memset                                      :   1551.0 MB/s
  ---
- NEON read                                            :   1125.1 MB/s
- NEON read prefetched (32 bytes step)                 :    832.8 MB/s
- NEON read prefetched (64 bytes step)                 :    832.9 MB/s
- NEON copy                                            :    537.1 MB/s
- NEON copy prefetched (32 bytes step)                 :    542.7 MB/s
- NEON copy prefetched (64 bytes step)                 :    543.7 MB/s
- NEON unrolled copy                                   :    540.4 MB/s
- NEON unrolled copy prefetched (32 bytes step)        :    611.2 MB/s
- NEON unrolled copy prefetched (64 bytes step)        :    606.9 MB/s
- NEON copy backwards                                  :    537.4 MB/s
- NEON copy backwards prefetched (32 bytes step)       :    543.3 MB/s
- NEON copy backwards prefetched (64 bytes step)       :    543.9 MB/s
- NEON 2-pass copy                                     :    566.3 MB/s
- NEON 2-pass copy prefetched (32 bytes step)          :    540.2 MB/s
- NEON 2-pass copy prefetched (64 bytes step)          :    542.2 MB/s
- NEON unrolled 2-pass copy                            :    581.9 MB/s
- NEON unrolled 2-pass copy prefetched (32 bytes step) :    524.7 MB/s
- NEON unrolled 2-pass copy prefetched (64 bytes step) :    531.7 MB/s
- NEON fill                                            :   1546.5 MB/s
- NEON fill backwards                                  :   1546.4 MB/s
- ARM fill (STRD)                                      :   1545.8 MB/s
- ARM fill (STM with 8 registers)                      :   1546.6 MB/s
- ARM fill (STM with 4 registers)                      :   1546.5 MB/s
- ARM copy prefetched (incr pld)                       :    514.6 MB/s
- ARM copy prefetched (wrap pld)                       :    499.3 MB/s
- ARM 2-pass copy prefetched (incr pld)                :    484.4 MB/s
- ARM 2-pass copy prefetched (wrap pld)                :    482.7 MB/s
+ NEON read                                            :   1128.2 MB/s
+ NEON read prefetched (32 bytes step)                 :    874.8 MB/s
+ NEON read prefetched (64 bytes step)                 :    876.7 MB/s
+ NEON read 2 data streams                             :   1204.5 MB/s
+ NEON read 2 data streams prefetched (32 bytes step)  :    912.6 MB/s
+ NEON read 2 data streams prefetched (64 bytes step)  :    933.3 MB/s
+ NEON copy                                            :    538.9 MB/s
+ NEON copy prefetched (32 bytes step)                 :    544.4 MB/s
+ NEON copy prefetched (64 bytes step)                 :    545.3 MB/s
+ NEON unrolled copy                                   :    542.3 MB/s
+ NEON unrolled copy prefetched (32 bytes step)        :    613.1 MB/s
+ NEON unrolled copy prefetched (64 bytes step)        :    608.7 MB/s
+ NEON copy backwards                                  :    538.8 MB/s
+ NEON copy backwards prefetched (32 bytes step)       :    545.0 MB/s
+ NEON copy backwards prefetched (64 bytes step)       :    545.6 MB/s
+ NEON 2-pass copy                                     :    568.6 MB/s
+ NEON 2-pass copy prefetched (32 bytes step)          :    542.0 MB/s
+ NEON 2-pass copy prefetched (64 bytes step)          :    543.5 MB/s
+ NEON unrolled 2-pass copy                            :    583.7 MB/s
+ NEON unrolled 2-pass copy prefetched (32 bytes step) :    527.0 MB/s
+ NEON unrolled 2-pass copy prefetched (64 bytes step) :    531.5 MB/s
+ NEON fill                                            :   1552.0 MB/s
+ NEON fill backwards                                  :   1551.6 MB/s
+ VFP copy                                             :    405.1 MB/s
+ VFP 2-pass copy                                      :    393.7 MB/s
+ ARM fill (STRD)                                      :   1551.1 MB/s
+ ARM fill (STM with 8 registers)                      :   1551.5 MB/s
+ ARM fill (STM with 4 registers)                      :   1551.2 MB/s
+ ARM copy prefetched (incr pld)                       :    515.9 MB/s
+ ARM copy prefetched (wrap pld)                       :    500.6 MB/s
+ ARM 2-pass copy prefetched (incr pld)                :    485.2 MB/s
+ ARM 2-pass copy prefetched (wrap pld)                :    484.0 MB/s
 
 ==========================================================================
 == Memory latency test                                                  ==
@@ -77,47 +87,38 @@ tinymembench v0.2 (simple benchmark for memory throughput and latency)
 == of different sizes. The larger is the buffer, the more significant   ==
 == are relative contributions of TLB, L1/L2 cache misses and SDRAM      ==
 == accesses. For extremely large buffer sizes we are expecting to see   ==
-== page table walk with total 3 requests to SDRAM for almost every      ==
-== memory access (though 64MiB is not large enough to experience this   ==
-== effect to its fullest).                                              ==
+== page table walk with several requests to SDRAM for almost every      ==
+== memory access (though 64MiB is not nearly large enough to experience ==
+== this effect to its fullest).                                         ==
 ==                                                                      ==
 == Note 1: All the numbers are representing extra time, which needs to  ==
 ==         be added to L1 cache latency. The cycle timings for L1 cache ==
 ==         latency can be usually found in the processor documentation. ==
-== Note 1: Dual random read means that we are simultaneously performing ==
+== Note 2: Dual random read means that we are simultaneously performing ==
 ==         two independent memory accesses at a time. In the case if    ==
 ==         the memory subsystem can't handle multiple outstanding       ==
 ==         requests, dual random read has the same timings as two       ==
 ==         single reads performed one after another.                    ==
 ==========================================================================
 
-block size : read access time (single random read / dual random read)
-         2 :    0.0 ns  /     0.0 ns 
-         4 :    0.0 ns  /     0.0 ns 
-         8 :    0.0 ns  /     0.0 ns 
-        16 :    0.0 ns  /     0.0 ns 
-        32 :    0.0 ns  /     0.0 ns 
-        64 :    0.0 ns  /     0.0 ns 
-       128 :    0.0 ns  /     0.0 ns 
-       256 :    0.0 ns  /     0.0 ns 
-       512 :    0.0 ns  /     0.0 ns 
-      1024 :    0.0 ns  /     0.0 ns 
-      2048 :    0.0 ns  /     0.0 ns 
-      4096 :    0.0 ns  /     0.0 ns 
-      8192 :    0.0 ns  /     0.0 ns 
-     16384 :    0.0 ns  /     0.0 ns 
-     32768 :    0.0 ns  /     0.0 ns 
-     65536 :    4.5 ns  /     9.0 ns 
-    131072 :    8.0 ns  /    16.2 ns 
-    262144 :   29.1 ns  /    57.7 ns 
-    524288 :  117.0 ns  /   232.9 ns 
-   1048576 :  162.7 ns  /   321.0 ns 
-   2097152 :  186.3 ns  /   366.2 ns 
-   4194304 :  199.3 ns  /   390.8 ns 
-   8388608 :  207.3 ns  /   406.4 ns 
-  16777216 :  215.4 ns  /   421.9 ns 
-  33554432 :  226.5 ns  /   444.0 ns 
-  67108864 :  250.5 ns  /   492.7 ns 
+block size : single random read / dual random read
+      1024 :    0.0 ns          /     0.0 ns 
+      2048 :    0.0 ns          /     0.0 ns 
+      4096 :    0.0 ns          /     0.0 ns 
+      8192 :    0.0 ns          /     0.0 ns 
+     16384 :    0.0 ns          /     0.0 ns 
+     32768 :    0.0 ns          /     0.0 ns 
+     65536 :    4.5 ns          /     9.0 ns 
+    131072 :    8.0 ns          /    16.2 ns 
+    262144 :   29.1 ns          /    57.5 ns 
+    524288 :  116.7 ns          /   232.2 ns 
+   1048576 :  162.3 ns          /   320.2 ns 
+   2097152 :  185.7 ns          /   365.1 ns 
+   4194304 :  198.4 ns          /   389.3 ns 
+   8388608 :  206.5 ns          /   404.6 ns 
+  16777216 :  215.0 ns          /   420.8 ns 
+  33554432 :  227.2 ns          /   445.2 ns 
+  67108864 :  249.2 ns          /   490.1 ns 
 </pre>
 **Driving a 1280x1024-32@57Hz HDMI monitor**
 <pre>
