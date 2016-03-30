@@ -16,7 +16,7 @@ Serial		: 0000000000000000
 </pre>
 
 <pre>
-tinymembench v0.3.9 (simple benchmark for memory throughput and latency)
+tinymembench v0.4 (simple benchmark for memory throughput and latency)
 
 ==========================================================================
 == Memory bandwidth tests                                               ==
@@ -32,27 +32,57 @@ tinymembench v0.3.9 (simple benchmark for memory throughput and latency)
 ==         brackets                                                     ==
 ==========================================================================
 
- C copy backwards                                     :    240.3 MB/s
- C copy                                               :    250.0 MB/s (1.2%)
- C copy prefetched (32 bytes step)                    :    283.3 MB/s (1.7%)
- C copy prefetched (64 bytes step)                    :    283.2 MB/s
- C 2-pass copy                                        :    250.5 MB/s (1.6%)
- C 2-pass copy prefetched (32 bytes step)             :    310.1 MB/s (1.7%)
- C 2-pass copy prefetched (64 bytes step)             :    310.0 MB/s
- C fill                                               :   1384.8 MB/s
+ C copy backwards                                     :    239.3 MB/s
+ C copy backwards (32 byte blocks)                    :    296.3 MB/s
+ C copy backwards (64 byte blocks)                    :    296.3 MB/s
+ C copy                                               :    296.3 MB/s
+ C copy prefetched (32 bytes step)                    :    289.0 MB/s
+ C copy prefetched (64 bytes step)                    :    313.3 MB/s
+ C 2-pass copy                                        :    285.0 MB/s
+ C 2-pass copy prefetched (32 bytes step)             :    324.9 MB/s
+ C 2-pass copy prefetched (64 bytes step)             :    299.6 MB/s
+ C fill                                               :   1536.9 MB/s
+ C fill (shuffle within 16 byte blocks)               :    985.0 MB/s
+ C fill (shuffle within 32 byte blocks)               :    739.3 MB/s
+ C fill (shuffle within 64 byte blocks)               :    739.3 MB/s
  ---
- standard memcpy                                      :    278.2 MB/s (1.7%)
- standard memset                                      :   1471.5 MB/s
+ standard memcpy                                      :    270.5 MB/s
+ standard memset                                      :   1205.6 MB/s
  ---
- VFP copy                                             :    231.9 MB/s (1.5%)
- VFP 2-pass copy                                      :    172.7 MB/s (1.3%)
- ARM fill (STRD)                                      :   1561.7 MB/s
- ARM fill (STM with 8 registers)                      :   1561.7 MB/s
- ARM fill (STM with 4 registers)                      :   1247.7 MB/s (2.7%)
- ARM copy prefetched (incr pld)                       :    260.8 MB/s (1.6%)
- ARM copy prefetched (wrap pld)                       :    261.6 MB/s
- ARM 2-pass copy prefetched (incr pld)                :    304.3 MB/s (1.4%)
- ARM 2-pass copy prefetched (wrap pld)                :    304.2 MB/s
+ VFP copy                                             :    233.7 MB/s
+ VFP 2-pass copy                                      :    172.6 MB/s
+ ARM fill (STRD)                                      :   1536.9 MB/s
+ ARM fill (STM with 8 registers)                      :   1537.0 MB/s
+ ARM fill (STM with 4 registers)                      :   1205.7 MB/s
+ ARM copy prefetched (incr pld)                       :    270.3 MB/s
+ ARM copy prefetched (wrap pld)                       :    271.3 MB/s
+ ARM 2-pass copy prefetched (incr pld)                :    302.5 MB/s
+ ARM 2-pass copy prefetched (wrap pld)                :    303.2 MB/s
+
+==========================================================================
+== Framebuffer read tests.                                              ==
+==                                                                      ==
+== Many ARM devices use a part of the system memory as the framebuffer, ==
+== typically mapped as uncached but with write-combining enabled.       ==
+== Writes to such framebuffers are quite fast, but reads are much       ==
+== slower and very sensitive to the alignment and the selection of      ==
+== CPU instructions which are used for accessing memory.                ==
+==                                                                      ==
+== Many x86 systems allocate the framebuffer in the GPU memory,         ==
+== accessible for the CPU via a relatively slow PCI-E bus. Moreover,    ==
+== PCI-E is asymmetric and handles reads a lot worse than writes.       ==
+==                                                                      ==
+== If uncached framebuffer reads are reasonably fast (at least 100 MB/s ==
+== or preferably >300 MB/s), then using the shadow framebuffer layer    ==
+== is not necessary in Xorg DDX drivers, resulting in a nice overall    ==
+== performance improvement. For example, the xf86-video-fbturbo DDX     ==
+== uses this trick.                                                     ==
+==========================================================================
+
+ VFP copy (from framebuffer)                          :     58.0 MB/s
+ VFP 2-pass copy (from framebuffer)                   :     54.0 MB/s
+ ARM copy (from framebuffer)                          :    109.3 MB/s
+ ARM 2-pass copy (from framebuffer)                   :    112.1 MB/s
 
 ==========================================================================
 == Memory latency test                                                  ==
@@ -82,15 +112,15 @@ block size : single random read / dual random read
       8192 :    0.0 ns          /     0.0 ns 
      16384 :    0.0 ns          /     0.0 ns 
      32768 :    0.1 ns          /     0.1 ns 
-     65536 :   15.1 ns          /    31.2 ns 
-    131072 :   22.7 ns          /    46.5 ns 
-    262144 :   26.5 ns          /    54.0 ns 
-    524288 :   29.2 ns          /    59.0 ns 
-   1048576 :   95.7 ns          /   192.6 ns 
-   2097152 :  118.8 ns          /   238.7 ns 
-   4194304 :  129.4 ns          /   260.0 ns 
-   8388608 :  135.3 ns          /   271.8 ns 
-  16777216 :  139.9 ns          /   281.1 ns 
-  33554432 :  145.9 ns          /   293.1 ns 
-  67108864 :  156.3 ns          /   313.8 ns 
+     65536 :   15.1 ns          /    31.9 ns 
+    131072 :   22.7 ns          /    47.6 ns 
+    262144 :   26.5 ns          /    55.3 ns 
+    524288 :   29.3 ns          /    60.4 ns 
+   1048576 :   96.1 ns          /   193.3 ns 
+   2097152 :  118.8 ns          /   238.2 ns 
+   4194304 :  128.6 ns          /   257.6 ns 
+   8388608 :  133.4 ns          /   267.2 ns 
+  16777216 :  138.5 ns          /   277.2 ns 
+  33554432 :  144.3 ns          /   288.9 ns 
+  67108864 :  153.9 ns          /   308.0 ns 
 </pre>
