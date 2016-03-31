@@ -1,4 +1,4 @@
-`
+```
 processor	: 0
 model name	: ARMv7 Processor rev 3 (v7l)
 Features	: swp half thumb fastmult vfp edsp neon vfpv3 tls vfpv4 idiva idivt 
@@ -39,9 +39,9 @@ Hardware	: jetson-tk1
 Revision	: 0000
 Serial		: 0177000003450000
 Processor	: ARMv7 Processor rev 3 (v7l)
-`
+```
 
-`
+```
 tinymembench v0.4.9 (simple benchmark for memory throughput and latency)
 
 ==========================================================================
@@ -177,4 +177,4 @@ block size : single random read / dual random read
   16777216 :  121.8 ns          /   159.2 ns 
   33554432 :  130.8 ns          /   168.2 ns 
   67108864 :  142.5 ns          /   187.9 ns 
-`
+```
