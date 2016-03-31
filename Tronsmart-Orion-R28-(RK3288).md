@@ -46,7 +46,7 @@ Serial		: 0000000000000000
 </pre>
 
 <pre>
-tinymembench v0.3.9 (simple benchmark for memory throughput and latency)
+tinymembench v0.4.9 (simple benchmark for memory throughput and latency)
 
 ==========================================================================
 == Memory bandwidth tests                                               ==
@@ -62,50 +62,55 @@ tinymembench v0.3.9 (simple benchmark for memory throughput and latency)
 ==         brackets                                                     ==
 ==========================================================================
 
- C copy backwards                                     :   1848.3 MB/s (0.2%)
- C copy                                               :   1844.6 MB/s (1.6%)
- C copy prefetched (32 bytes step)                    :   1690.8 MB/s (0.2%)
- C copy prefetched (64 bytes step)                    :   1691.1 MB/s
- C 2-pass copy                                        :   1517.7 MB/s
- C 2-pass copy prefetched (32 bytes step)             :   1279.8 MB/s
- C 2-pass copy prefetched (64 bytes step)             :   1279.8 MB/s
- C fill                                               :   3845.1 MB/s
+ C copy backwards                                     :   2465.8 MB/s
+ C copy backwards (32 byte blocks)                    :   2470.9 MB/s
+ C copy backwards (64 byte blocks)                    :   2473.7 MB/s
+ C copy                                               :   1296.6 MB/s (0.2%)
+ C copy prefetched (32 bytes step)                    :   1066.8 MB/s (0.3%)
+ C copy prefetched (64 bytes step)                    :   1104.8 MB/s (0.9%)
+ C 2-pass copy                                        :   1437.0 MB/s
+ C 2-pass copy prefetched (32 bytes step)             :   1314.5 MB/s
+ C 2-pass copy prefetched (64 bytes step)             :   1142.0 MB/s (0.6%)
+ C fill                                               :   3834.9 MB/s (0.2%)
+ C fill (shuffle within 16 byte blocks)               :   3829.6 MB/s (0.2%)
+ C fill (shuffle within 32 byte blocks)               :   3831.9 MB/s (0.2%)
+ C fill (shuffle within 64 byte blocks)               :   3823.9 MB/s (0.1%)
  ---
- standard memcpy                                      :   1726.2 MB/s
- standard memset                                      :   3851.0 MB/s
+ standard memcpy                                      :   1699.3 MB/s (0.6%)
+ standard memset                                      :   3835.3 MB/s
  ---
- NEON read                                            :   4972.7 MB/s
- NEON read prefetched (32 bytes step)                 :   4254.7 MB/s
- NEON read prefetched (64 bytes step)                 :   4769.7 MB/s (0.1%)
- NEON read 2 data streams                             :   4833.4 MB/s
- NEON read 2 data streams prefetched (32 bytes step)  :   3936.5 MB/s
- NEON read 2 data streams prefetched (64 bytes step)  :   3958.9 MB/s
- NEON copy                                            :   2210.5 MB/s
- NEON copy prefetched (32 bytes step)                 :   1700.9 MB/s (0.2%)
- NEON copy prefetched (64 bytes step)                 :   1694.3 MB/s
- NEON unrolled copy                                   :   2182.7 MB/s
- NEON unrolled copy prefetched (32 bytes step)        :   2037.2 MB/s (0.1%)
- NEON unrolled copy prefetched (64 bytes step)        :   2187.6 MB/s
- NEON copy backwards                                  :   2251.0 MB/s
- NEON copy backwards prefetched (32 bytes step)       :   1625.4 MB/s (0.2%)
- NEON copy backwards prefetched (64 bytes step)       :   1588.6 MB/s
- NEON 2-pass copy                                     :   1490.7 MB/s
- NEON 2-pass copy prefetched (32 bytes step)          :   1442.8 MB/s
- NEON 2-pass copy prefetched (64 bytes step)          :   1264.2 MB/s
- NEON unrolled 2-pass copy                            :   1499.2 MB/s
- NEON unrolled 2-pass copy prefetched (32 bytes step) :   1471.6 MB/s
- NEON unrolled 2-pass copy prefetched (64 bytes step) :   1540.5 MB/s
- NEON fill                                            :   4020.0 MB/s
- NEON fill backwards                                  :   3992.9 MB/s
- VFP copy                                             :   2181.2 MB/s
- VFP 2-pass copy                                      :   1494.3 MB/s
- ARM fill (STRD)                                      :   3848.8 MB/s
- ARM fill (STM with 8 registers)                      :   3864.8 MB/s
- ARM fill (STM with 4 registers)                      :   3997.5 MB/s
- ARM copy prefetched (incr pld)                       :   1996.9 MB/s (0.1%)
- ARM copy prefetched (wrap pld)                       :   1916.0 MB/s
- ARM 2-pass copy prefetched (incr pld)                :   1429.0 MB/s
- ARM 2-pass copy prefetched (wrap pld)                :   1400.6 MB/s
+ NEON read                                            :   4806.1 MB/s
+ NEON read prefetched (32 bytes step)                 :   4024.4 MB/s (0.1%)
+ NEON read prefetched (64 bytes step)                 :   4489.5 MB/s (0.2%)
+ NEON read 2 data streams                             :   4833.5 MB/s
+ NEON read 2 data streams prefetched (32 bytes step)  :   3918.0 MB/s
+ NEON read 2 data streams prefetched (64 bytes step)  :   3925.9 MB/s
+ NEON copy                                            :   2441.1 MB/s
+ NEON copy prefetched (32 bytes step)                 :   2105.0 MB/s (0.7%)
+ NEON copy prefetched (64 bytes step)                 :   2056.9 MB/s
+ NEON unrolled copy                                   :   2409.9 MB/s
+ NEON unrolled copy prefetched (32 bytes step)        :   2182.5 MB/s
+ NEON unrolled copy prefetched (64 bytes step)        :   2396.7 MB/s
+ NEON copy backwards                                  :   2495.2 MB/s
+ NEON copy backwards prefetched (32 bytes step)       :   1964.7 MB/s (1.6%)
+ NEON copy backwards prefetched (64 bytes step)       :   1815.9 MB/s (0.3%)
+ NEON 2-pass copy                                     :   1470.0 MB/s
+ NEON 2-pass copy prefetched (32 bytes step)          :   1424.4 MB/s (0.2%)
+ NEON 2-pass copy prefetched (64 bytes step)          :   1252.5 MB/s (0.2%)
+ NEON unrolled 2-pass copy                            :   1479.4 MB/s
+ NEON unrolled 2-pass copy prefetched (32 bytes step) :   1440.7 MB/s (0.1%)
+ NEON unrolled 2-pass copy prefetched (64 bytes step) :   1519.4 MB/s
+ NEON fill                                            :   3833.1 MB/s (0.2%)
+ NEON fill backwards                                  :   3818.3 MB/s
+ VFP copy                                             :   2408.3 MB/s
+ VFP 2-pass copy                                      :   1476.1 MB/s
+ ARM fill (STRD)                                      :   3839.9 MB/s (0.3%)
+ ARM fill (STM with 8 registers)                      :   3831.6 MB/s (0.1%)
+ ARM fill (STM with 4 registers)                      :   3821.6 MB/s (0.1%)
+ ARM copy prefetched (incr pld)                       :   2238.3 MB/s
+ ARM copy prefetched (wrap pld)                       :   2190.6 MB/s
+ ARM 2-pass copy prefetched (incr pld)                :   1408.5 MB/s
+ ARM 2-pass copy prefetched (wrap pld)                :   1384.7 MB/s (0.1%)
 
 ==========================================================================
 == Memory latency test                                                  ==
@@ -134,16 +139,16 @@ block size : single random read / dual random read
       4096 :    0.0 ns          /     0.0 ns 
       8192 :    0.0 ns          /     0.0 ns 
      16384 :    0.0 ns          /     0.0 ns 
-     32768 :    0.6 ns          /     0.9 ns 
-     65536 :    7.4 ns          /    12.6 ns 
-    131072 :   11.0 ns          /    17.2 ns 
-    262144 :   14.7 ns          /    20.9 ns 
-    524288 :   16.6 ns          /    22.8 ns 
-   1048576 :   22.3 ns          /    30.6 ns 
-   2097152 :   87.2 ns          /   127.2 ns 
-   4194304 :  119.0 ns          /   154.9 ns 
-   8388608 :  143.2 ns          /   174.6 ns 
-  16777216 :  157.6 ns          /   186.7 ns 
-  33554432 :  168.8 ns          /   198.9 ns 
-  67108864 :  180.5 ns          /   213.6 ns 
+     32768 :    0.0 ns          /     0.0 ns 
+     65536 :    6.9 ns          /    11.8 ns 
+    131072 :   10.4 ns          /    16.4 ns 
+    262144 :   14.0 ns          /    20.0 ns 
+    524288 :   15.9 ns          /    21.8 ns 
+   1048576 :   23.0 ns          /    32.1 ns 
+   2097152 :   86.0 ns          /   125.5 ns 
+   4194304 :  117.4 ns          /   153.2 ns 
+   8388608 :  141.0 ns          /   172.6 ns 
+  16777216 :  155.0 ns          /   184.6 ns 
+  33554432 :  163.5 ns          /   192.7 ns 
+  67108864 :  175.6 ns          /   207.9 ns 
 </pre>
