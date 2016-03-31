@@ -15,30 +15,30 @@ tinymembench v0.4.9 (simple benchmark for memory throughput and latency)
 ==         brackets                                                     ==
 ==========================================================================
 
- C copy backwards                                     :   1658.1 MB/s (1.1%)
- C copy backwards (32 byte blocks)                    :   1666.4 MB/s (1.1%)
- C copy backwards (64 byte blocks)                    :   1634.3 MB/s (1.5%)
- C copy                                               :   1752.6 MB/s (0.5%)
- C copy prefetched (32 bytes step)                    :   1237.5 MB/s (0.2%)
- C copy prefetched (64 bytes step)                    :   1416.7 MB/s
- C 2-pass copy                                        :   1517.7 MB/s (0.3%)
- C 2-pass copy prefetched (32 bytes step)             :   1095.7 MB/s
- C 2-pass copy prefetched (64 bytes step)             :    933.9 MB/s (0.7%)
- C fill                                               :   3719.7 MB/s (0.4%)
- C fill (shuffle within 16 byte blocks)               :   3717.7 MB/s (0.5%)
- C fill (shuffle within 32 byte blocks)               :   3712.4 MB/s (0.4%)
- C fill (shuffle within 64 byte blocks)               :   3721.1 MB/s (0.4%)
+ C copy backwards                                     :   1677.6 MB/s (0.4%)
+ C copy backwards (32 byte blocks)                    :   1678.6 MB/s (1.2%)
+ C copy backwards (64 byte blocks)                    :   1663.4 MB/s (1.1%)
+ C copy                                               :   1752.2 MB/s (0.5%)
+ C copy prefetched (32 bytes step)                    :   1237.9 MB/s
+ C copy prefetched (64 bytes step)                    :   1420.2 MB/s
+ C 2-pass copy                                        :   1514.5 MB/s
+ C 2-pass copy prefetched (32 bytes step)             :   1098.7 MB/s
+ C 2-pass copy prefetched (64 bytes step)             :    933.2 MB/s
+ C fill                                               :   3731.0 MB/s
+ C fill (shuffle within 16 byte blocks)               :   3730.9 MB/s
+ C fill (shuffle within 32 byte blocks)               :   3730.3 MB/s
+ C fill (shuffle within 64 byte blocks)               :   3731.0 MB/s
  ---
- standard memcpy                                      :   1756.9 MB/s (0.3%)
- standard memset                                      :   3723.0 MB/s (0.5%)
+ standard memcpy                                      :   1761.4 MB/s (0.3%)
+ standard memset                                      :   3732.1 MB/s
  ---
- NEON LDP/STP copy                                    :   1751.7 MB/s (0.3%)
- NEON LD1/ST1 copy                                    :   1755.2 MB/s (0.3%)
- NEON STP fill                                        :   3724.5 MB/s (0.4%)
- NEON STNP fill                                       :   2658.7 MB/s (0.5%)
- ARM LDP/STP copy                                     :   1743.3 MB/s
- ARM STP fill                                         :   3722.7 MB/s (0.4%)
- ARM STNP fill                                        :   2666.9 MB/s (0.4%)
+ NEON LDP/STP copy                                    :   1742.8 MB/s
+ NEON LD1/ST1 copy                                    :   1755.1 MB/s (0.2%)
+ NEON STP fill                                        :   3731.1 MB/s
+ NEON STNP fill                                       :   2644.9 MB/s (0.2%)
+ ARM LDP/STP copy                                     :   1754.3 MB/s (0.4%)
+ ARM STP fill                                         :   3732.2 MB/s
+ ARM STNP fill                                        :   2638.0 MB/s
 
 ==========================================================================
 == Framebuffer read tests.                                              ==
@@ -60,12 +60,12 @@ tinymembench v0.4.9 (simple benchmark for memory throughput and latency)
 == uses this trick.                                                     ==
 ==========================================================================
 
- NEON LDP/STP copy (from framebuffer)                 :    221.2 MB/s
- NEON LDP/STP 2-pass copy (from framebuffer)          :    211.9 MB/s (0.1%)
- NEON LD1/ST1 copy (from framebuffer)                 :     58.8 MB/s (0.2%)
- NEON LD1/ST1 2-pass copy (from framebuffer)          :     58.1 MB/s (0.3%)
- ARM LDP/STP copy (from framebuffer)                  :    114.1 MB/s (0.1%)
- ARM LDP/STP 2-pass copy (from framebuffer)           :    111.3 MB/s (0.1%)
+ NEON LDP/STP copy (from framebuffer)                 :    212.6 MB/s
+ NEON LDP/STP 2-pass copy (from framebuffer)          :    206.4 MB/s
+ NEON LD1/ST1 copy (from framebuffer)                 :     58.0 MB/s
+ NEON LD1/ST1 2-pass copy (from framebuffer)          :     57.4 MB/s
+ ARM LDP/STP copy (from framebuffer)                  :    111.5 MB/s
+ ARM LDP/STP 2-pass copy (from framebuffer)           :    109.7 MB/s
 
 ==========================================================================
 == Memory latency test                                                  ==
@@ -96,14 +96,14 @@ block size : single random read / dual random read
      16384 :    0.0 ns          /     0.0 ns
      32768 :    0.0 ns          /     0.0 ns
      65536 :    4.4 ns          /     7.5 ns
-    131072 :    6.8 ns          /    10.3 ns
-    262144 :    8.0 ns          /    11.6 ns
-    524288 :   12.5 ns          /    18.1 ns
-   1048576 :   77.6 ns          /   116.8 ns
-   2097152 :  108.7 ns          /   147.3 ns
-   4194304 :  129.9 ns          /   164.6 ns
-   8388608 :  140.7 ns          /   173.0 ns
-  16777216 :  147.5 ns          /   178.8 ns
-  33554432 :  151.7 ns          /   182.2 ns
-  67108864 :  154.3 ns          /   185.2 ns
+    131072 :    6.8 ns          /    10.4 ns
+    262144 :    8.0 ns          /    11.5 ns
+    524288 :   12.0 ns          /    17.6 ns
+   1048576 :   77.0 ns          /   116.2 ns
+   2097152 :  107.6 ns          /   146.2 ns
+   4194304 :  128.9 ns          /   164.0 ns
+   8388608 :  140.2 ns          /   172.4 ns
+  16777216 :  147.0 ns          /   178.0 ns
+  33554432 :  151.2 ns          /   181.7 ns
+  67108864 :  153.6 ns          /   184.0 ns
 </pre>
