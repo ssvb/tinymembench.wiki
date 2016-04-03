@@ -18,7 +18,7 @@ Hardware	: sun50iw1p1
 
 64-bit tinymembench build:
 <pre>
-tinymembench v0.4 (simple benchmark for memory throughput and latency)
+tinymembench v0.4.9 (simple benchmark for memory throughput and latency)
 
 ==========================================================================
 == Memory bandwidth tests                                               ==
@@ -34,30 +34,34 @@ tinymembench v0.4 (simple benchmark for memory throughput and latency)
 ==         brackets                                                     ==
 ==========================================================================
 
- C copy backwards                                     :   1219.5 MB/s (0.4%)
- C copy backwards (32 byte blocks)                    :   1223.6 MB/s (0.1%)
- C copy backwards (64 byte blocks)                    :   1230.6 MB/s (0.3%)
- C copy                                               :   1202.3 MB/s (1.6%)
- C copy prefetched (32 bytes step)                    :   1194.6 MB/s (1.9%)
- C copy prefetched (64 bytes step)                    :   1200.7 MB/s (1.8%)
- C 2-pass copy                                        :   1108.2 MB/s
- C 2-pass copy prefetched (32 bytes step)             :   1108.6 MB/s
- C 2-pass copy prefetched (64 bytes step)             :   1108.6 MB/s
- C fill                                               :   3079.0 MB/s (0.1%)
- C fill (shuffle within 16 byte blocks)               :   3079.5 MB/s
- C fill (shuffle within 32 byte blocks)               :   3078.4 MB/s
- C fill (shuffle within 64 byte blocks)               :   3079.3 MB/s
+ C copy backwards                                     :   1232.9 MB/s (0.3%)
+ C copy backwards (32 byte blocks)                    :   1240.6 MB/s (0.4%)
+ C copy backwards (64 byte blocks)                    :   1242.1 MB/s (0.2%)
+ C copy                                               :   1205.7 MB/s (1.1%)
+ C copy prefetched (32 bytes step)                    :   1211.5 MB/s (1.4%)
+ C copy prefetched (64 bytes step)                    :   1232.3 MB/s (1.6%)
+ C 2-pass copy                                        :   1115.2 MB/s
+ C 2-pass copy prefetched (32 bytes step)             :   1115.0 MB/s
+ C 2-pass copy prefetched (64 bytes step)             :   1115.1 MB/s
+ C fill                                               :   3095.9 MB/s (0.1%)
+ C fill (shuffle within 16 byte blocks)               :   3096.3 MB/s
+ C fill (shuffle within 32 byte blocks)               :   3096.7 MB/s
+ C fill (shuffle within 64 byte blocks)               :   3096.4 MB/s
  ---
- standard memcpy                                      :   1232.2 MB/s
- standard memset                                      :   3080.7 MB/s (0.1%)
+ standard memcpy                                      :   1242.9 MB/s
+ standard memset                                      :   3097.3 MB/s (0.1%)
  ---
- NEON LDP/STP copy                                    :   1227.7 MB/s (0.5%)
- NEON LD1/ST1 copy                                    :   1234.7 MB/s (0.4%)
- NEON STP fill                                        :   3081.4 MB/s (0.1%)
- NEON STNP fill                                       :   2482.8 MB/s (1.0%)
- ARM LDP/STP copy                                     :   1223.9 MB/s (0.4%)
- ARM STP fill                                         :   3080.4 MB/s (0.1%)
- ARM STNP fill                                        :   2444.2 MB/s (0.6%)
+ NEON LDP/STP copy                                    :   1238.8 MB/s (0.7%)
+ NEON LDP/STP copy pldl2strm (32 bytes step)          :    871.9 MB/s (1.3%)
+ NEON LDP/STP copy pldl2strm (64 bytes step)          :   1066.4 MB/s
+ NEON LDP/STP copy pldl1keep (32 bytes step)          :   1319.2 MB/s
+ NEON LDP/STP copy pldl1keep (64 bytes step)          :   1318.6 MB/s
+ NEON LD1/ST1 copy                                    :   1240.1 MB/s (0.2%)
+ NEON STP fill                                        :   3097.5 MB/s (0.1%)
+ NEON STNP fill                                       :   2336.2 MB/s (0.4%)
+ ARM LDP/STP copy                                     :   1245.5 MB/s (0.6%)
+ ARM STP fill                                         :   3097.5 MB/s (0.1%)
+ ARM STNP fill                                        :   2329.1 MB/s (1.0%)
 
 ==========================================================================
 == Framebuffer read tests.                                              ==
@@ -79,12 +83,12 @@ tinymembench v0.4 (simple benchmark for memory throughput and latency)
 == uses this trick.                                                     ==
 ==========================================================================
 
- NEON LDP/STP copy (from framebuffer)                 :    179.9 MB/s
- NEON LDP/STP 2-pass copy (from framebuffer)          :    173.1 MB/s
- NEON LD1/ST1 copy (from framebuffer)                 :     46.9 MB/s
- NEON LD1/ST1 2-pass copy (from framebuffer)          :     46.4 MB/s
- ARM LDP/STP copy (from framebuffer)                  :     92.7 MB/s
- ARM LDP/STP 2-pass copy (from framebuffer)           :     91.0 MB/s
+ NEON LDP/STP copy (from framebuffer)                 :    181.1 MB/s
+ NEON LDP/STP 2-pass copy (from framebuffer)          :    174.0 MB/s
+ NEON LD1/ST1 copy (from framebuffer)                 :     47.2 MB/s
+ NEON LD1/ST1 2-pass copy (from framebuffer)          :     46.6 MB/s
+ ARM LDP/STP copy (from framebuffer)                  :     93.2 MB/s
+ ARM LDP/STP 2-pass copy (from framebuffer)           :     91.3 MB/s
 
 ==========================================================================
 == Memory latency test                                                  ==
@@ -115,16 +119,16 @@ block size : single random read / dual random read, [MADV_NOHUGEPAGE]
      16384 :    0.0 ns          /     0.0 ns 
      32768 :    0.0 ns          /     0.0 ns 
      65536 :    5.9 ns          /    10.0 ns 
-    131072 :    9.1 ns          /    14.0 ns 
-    262144 :   10.7 ns          /    15.6 ns 
-    524288 :   12.8 ns          /    18.2 ns 
-   1048576 :   93.1 ns          /   143.7 ns 
-   2097152 :  135.6 ns          /   184.9 ns 
-   4194304 :  164.8 ns          /   207.5 ns 
-   8388608 :  180.1 ns          /   217.8 ns 
-  16777216 :  189.3 ns          /   224.4 ns 
-  33554432 :  194.6 ns          /   228.5 ns 
-  67108864 :  197.9 ns          /   231.4 ns 
+    131072 :    9.1 ns          /    13.9 ns 
+    262144 :   10.7 ns          /    15.5 ns 
+    524288 :   12.9 ns          /    18.3 ns 
+   1048576 :   92.9 ns          /   143.2 ns 
+   2097152 :  135.2 ns          /   184.2 ns 
+   4194304 :  164.2 ns          /   206.6 ns 
+   8388608 :  179.4 ns          /   216.9 ns 
+  16777216 :  188.7 ns          /   223.6 ns 
+  33554432 :  193.9 ns          /   227.7 ns 
+  67108864 :  196.8 ns          /   230.2 ns 
 
 block size : single random read / dual random read, [MADV_HUGEPAGE]
       1024 :    0.0 ns          /     0.0 ns 
@@ -133,17 +137,17 @@ block size : single random read / dual random read, [MADV_HUGEPAGE]
       8192 :    0.0 ns          /     0.0 ns 
      16384 :    0.0 ns          /     0.0 ns 
      32768 :    0.0 ns          /     0.0 ns 
-     65536 :    5.9 ns          /    10.0 ns 
-    131072 :    9.1 ns          /    14.0 ns 
-    262144 :   10.7 ns          /    15.6 ns 
-    524288 :   12.8 ns          /    18.4 ns 
-   1048576 :   93.2 ns          /   143.7 ns 
-   2097152 :  135.5 ns          /   184.8 ns 
-   4194304 :  156.8 ns          /   198.8 ns 
-   8388608 :  167.4 ns          /   204.0 ns 
-  16777216 :  172.8 ns          /   206.2 ns 
-  33554432 :  175.5 ns          /   207.2 ns 
-  67108864 :  176.8 ns          /   207.7 ns 
+     65536 :    5.9 ns          /    10.1 ns 
+    131072 :    9.1 ns          /    14.2 ns 
+    262144 :   10.7 ns          /    15.9 ns 
+    524288 :   12.9 ns          /    18.9 ns 
+   1048576 :   92.9 ns          /   143.3 ns 
+   2097152 :  135.0 ns          /   184.1 ns 
+   4194304 :  156.2 ns          /   197.9 ns 
+   8388608 :  166.8 ns          /   203.2 ns 
+  16777216 :  172.1 ns          /   205.3 ns 
+  33554432 :  174.7 ns          /   206.3 ns 
+  67108864 :  176.2 ns          /   206.8 ns 
 </pre>
 
 32-bit tinymembench build:
