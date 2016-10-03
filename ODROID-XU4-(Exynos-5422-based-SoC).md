@@ -119,6 +119,6 @@ block size : single random read / dual random read
 
 ### 3. Why the test again in Exynos-5422 based SoC?
 
-- This result is almost practically the same like as the [ODROID XU3, already tested with tinymembench](https://github.com/ssvb/tinymembench/wiki/ODROID-XU3-(Exynos-5422))
+- These results are almost practically the same like as the [ODROID XU3, already tested with tinymembench](https://github.com/ssvb/tinymembench/wiki/ODROID-XU3-(Exynos-5422))
 
 - This new page ODROID-XU4 was created  here in order to have a test by device more than for CPU-SoC, thus is good to know or find out, that our presumption, in this matter, performs equal on both Samsung Exynos 5422 SoC devices.
