@@ -218,25 +218,85 @@ tinymembench v0.4.9 (simple benchmark for memory throughput and latency)
 ==         brackets                                                     ==
 ==========================================================================
 
- C copy backwards                                     :   1673.9 MB/s (1.2%)
- C copy backwards (32 byte blocks)                    :   1709.7 MB/s (1.7%)
- C copy backwards (64 byte blocks)                    :   1719.7 MB/s (1.3%)
- C copy                                               :   1684.9 MB/s (1.7%)
- C copy prefetched (32 bytes step)                    :   1878.9 MB/s
- C copy prefetched (64 bytes step)                    :   1877.6 MB/s
- C 2-pass copy                                        :   1426.1 MB/s
- C 2-pass copy prefetched (32 bytes step)             :   1520.0 MB/s
- C 2-pass copy prefetched (64 bytes step)             :   1542.7 MB/s
- C fill                                               :   3730.4 MB/s
- C fill (shuffle within 16 byte blocks)               :   3730.2 MB/s
- C fill (shuffle within 32 byte blocks)               :   3730.3 MB/s
- C fill (shuffle within 64 byte blocks)               :   3730.4 MB/s
+ C copy backwards                                     :   1670.2 MB/s (1.4%)
+ C copy backwards (32 byte blocks)                    :   1667.3 MB/s (0.6%)
+ C copy backwards (64 byte blocks)                    :   1697.3 MB/s (0.8%)
+ C copy                                               :   1718.3 MB/s (2.2%)
+ C copy prefetched (32 bytes step)                    :   1862.7 MB/s
+ C copy prefetched (64 bytes step)                    :   1862.5 MB/s
+ C 2-pass copy                                        :   1449.6 MB/s
+ C 2-pass copy prefetched (32 bytes step)             :   1533.7 MB/s
+ C 2-pass copy prefetched (64 bytes step)             :   1564.3 MB/s
+ C fill                                               :   3742.1 MB/s
+ C fill (shuffle within 16 byte blocks)               :   3738.8 MB/s
+ C fill (shuffle within 32 byte blocks)               :   3741.8 MB/s
+ C fill (shuffle within 64 byte blocks)               :   3741.6 MB/s
  ---
- standard memcpy                                      :   1763.1 MB/s (0.9%)
- standard memset                                      :   3706.2 MB/s
+ standard memcpy                                      :   1759.2 MB/s (0.6%)
+ standard memset                                      :   3717.3 MB/s
  ---
- ARM fill (STM with 8 registers)                      :   3728.5 MB/s
- ARM fill (STM with 4 registers)                      :   3724.7 MB/s
+ NEON read                                            :   1926.7 MB/s (0.3%)
+ NEON read prefetched (32 bytes step)                 :   3636.8 MB/s
+ NEON read prefetched (64 bytes step)                 :   3636.9 MB/s
+ NEON read 2 data streams                             :   1834.1 MB/s
+ NEON read 2 data streams prefetched (32 bytes step)  :   3632.8 MB/s
+ NEON read 2 data streams prefetched (64 bytes step)  :   3640.0 MB/s
+ NEON copy                                            :   1765.7 MB/s (0.2%)
+ NEON copy prefetched (32 bytes step)                 :   1921.9 MB/s (0.4%)
+ NEON copy prefetched (64 bytes step)                 :   1943.7 MB/s (0.2%)
+ NEON unrolled copy                                   :   1755.1 MB/s
+ NEON unrolled copy prefetched (32 bytes step)        :   2311.7 MB/s
+ NEON unrolled copy prefetched (64 bytes step)        :   2327.6 MB/s
+ NEON copy backwards                                  :   1696.4 MB/s (0.2%)
+ NEON copy backwards prefetched (32 bytes step)       :   1821.0 MB/s (0.5%)
+ NEON copy backwards prefetched (64 bytes step)       :   1808.5 MB/s (0.4%)
+ NEON 2-pass copy                                     :   1553.1 MB/s
+ NEON 2-pass copy prefetched (32 bytes step)          :   1682.0 MB/s
+ NEON 2-pass copy prefetched (64 bytes step)          :   1681.1 MB/s
+ NEON unrolled 2-pass copy                            :   1412.5 MB/s
+ NEON unrolled 2-pass copy prefetched (32 bytes step) :   1674.2 MB/s
+ NEON unrolled 2-pass copy prefetched (64 bytes step) :   1801.3 MB/s
+ NEON fill                                            :   3742.9 MB/s
+ NEON fill backwards                                  :   3742.7 MB/s
+ VFP copy                                             :   1757.5 MB/s (0.2%)
+ VFP 2-pass copy                                      :   1441.4 MB/s
+ ARM fill (STRD)                                      :   3717.5 MB/s
+ ARM fill (STM with 8 registers)                      :   3740.2 MB/s
+ ARM fill (STM with 4 registers)                      :   3735.9 MB/s
+ ARM copy prefetched (incr pld)                       :   1862.0 MB/s
+ ARM copy prefetched (wrap pld)                       :   1850.9 MB/s
+ ARM 2-pass copy prefetched (incr pld)                :   1488.9 MB/s
+ ARM 2-pass copy prefetched (wrap pld)                :   1485.8 MB/s
+
+==========================================================================
+== Framebuffer read tests.                                              ==
+==                                                                      ==
+== Many ARM devices use a part of the system memory as the framebuffer, ==
+== typically mapped as uncached but with write-combining enabled.       ==
+== Writes to such framebuffers are quite fast, but reads are much       ==
+== slower and very sensitive to the alignment and the selection of      ==
+== CPU instructions which are used for accessing memory.                ==
+==                                                                      ==
+== Many x86 systems allocate the framebuffer in the GPU memory,         ==
+== accessible for the CPU via a relatively slow PCI-E bus. Moreover,    ==
+== PCI-E is asymmetric and handles reads a lot worse than writes.       ==
+==                                                                      ==
+== If uncached framebuffer reads are reasonably fast (at least 100 MB/s ==
+== or preferably >300 MB/s), then using the shadow framebuffer layer    ==
+== is not necessary in Xorg DDX drivers, resulting in a nice overall    ==
+== performance improvement. For example, the xf86-video-fbturbo DDX     ==
+== uses this trick.                                                     ==
+==========================================================================
+
+ NEON read (from framebuffer)                         :     58.6 MB/s
+ NEON copy (from framebuffer)                         :     58.4 MB/s
+ NEON 2-pass copy (from framebuffer)                  :     57.9 MB/s
+ NEON unrolled copy (from framebuffer)                :     58.5 MB/s
+ NEON 2-pass unrolled copy (from framebuffer)         :     57.8 MB/s
+ VFP copy (from framebuffer)                          :    414.5 MB/s
+ VFP 2-pass copy (from framebuffer)                   :    384.9 MB/s
+ ARM copy (from framebuffer)                          :    212.0 MB/s (0.1%)
+ ARM 2-pass copy (from framebuffer)                   :    208.2 MB/s
 
 ==========================================================================
 == Memory latency test                                                  ==
@@ -266,17 +326,17 @@ block size : single random read / dual random read, [MADV_NOHUGEPAGE]
       8192 :    0.0 ns          /     0.0 ns 
      16384 :    0.0 ns          /     0.0 ns 
      32768 :    0.0 ns          /     0.0 ns 
-     65536 :    4.4 ns          /     7.5 ns 
-    131072 :    6.8 ns          /    10.4 ns 
-    262144 :    8.1 ns          /    11.7 ns 
-    524288 :   10.7 ns          /    15.6 ns 
-   1048576 :   74.5 ns          /   113.6 ns 
-   2097152 :  106.4 ns          /   145.6 ns 
-   4194304 :  128.5 ns          /   159.1 ns 
-   8388608 :  140.3 ns          /   168.1 ns 
-  16777216 :  147.7 ns          /   172.7 ns 
-  33554432 :  152.2 ns          /   176.1 ns 
-  67108864 :  154.9 ns          /   177.9 ns 
+     65536 :    4.4 ns          /     7.4 ns 
+    131072 :    6.8 ns          /    10.2 ns 
+    262144 :    8.0 ns          /    11.4 ns 
+    524288 :   10.4 ns          /    15.1 ns 
+   1048576 :   73.8 ns          /   112.7 ns 
+   2097152 :  105.5 ns          /   144.5 ns 
+   4194304 :  127.6 ns          /   162.6 ns 
+   8388608 :  139.5 ns          /   171.2 ns 
+  16777216 :  146.8 ns          /   176.5 ns 
+  33554432 :  151.3 ns          /   180.3 ns 
+  67108864 :  153.9 ns          /   182.8 ns 
 
 block size : single random read / dual random read, [MADV_HUGEPAGE]
       1024 :    0.0 ns          /     0.0 ns 
@@ -285,15 +345,15 @@ block size : single random read / dual random read, [MADV_HUGEPAGE]
       8192 :    0.0 ns          /     0.0 ns 
      16384 :    0.0 ns          /     0.0 ns 
      32768 :    0.0 ns          /     0.0 ns 
-     65536 :    4.4 ns          /     7.5 ns 
-    131072 :    6.8 ns          /    10.3 ns 
-    262144 :    8.0 ns          /    11.4 ns 
+     65536 :    4.4 ns          /     7.4 ns 
+    131072 :    6.8 ns          /    10.2 ns 
+    262144 :    8.0 ns          /    11.3 ns 
     524288 :   10.4 ns          /    15.2 ns 
-   1048576 :   73.8 ns          /   112.7 ns 
-   2097152 :  105.6 ns          /   144.5 ns 
-   4194304 :  122.0 ns          /   151.3 ns 
-   8388608 :  130.2 ns          /   155.2 ns 
-  16777216 :  134.2 ns          /   157.0 ns 
-  33554432 :  136.2 ns          /   159.8 ns 
-  67108864 :  137.3 ns          /   157.3 ns 
+   1048576 :   73.9 ns          /   112.7 ns 
+   2097152 :  105.5 ns          /   144.5 ns 
+   4194304 :  121.9 ns          /   155.8 ns 
+   8388608 :  130.2 ns          /   160.2 ns 
+  16777216 :  134.2 ns          /   156.8 ns 
+  33554432 :  136.2 ns          /   158.8 ns 
+  67108864 :  137.3 ns          /   160.9 ns 
 </pre>
