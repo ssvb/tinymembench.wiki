@@ -2,7 +2,7 @@
 A33 Q8 tablet
 2c789849709d837b4bd114c11ed2d9bdc65afbc6
 CFLAGS='-O3 -mcpu=cortex-a7'
-</pre
+</pre>
 <pre>
 tinymembench v0.4.9 (simple benchmark for memory throughput and latency)
 
