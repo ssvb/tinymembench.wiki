@@ -1,4 +1,4 @@
-# OMAP5 uEVM
+OMAP5 uEVM (rev G)  
 Texas Instruments OMAP5432 es2.0 SoC  
 dual-core ARM Cortex-A15 r2p2 @ 1.5 GHz  
 2 MiB unified L2 cache (2048 sets × 16 ways × 64 bytes)  
