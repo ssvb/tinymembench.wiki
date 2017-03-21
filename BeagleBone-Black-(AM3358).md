@@ -1,7 +1,9 @@
 BeagleBone Black (rev C)  
 Texas Instruments AM3358 r2.1 SoC  
 ARM Cortex-A8 r3p2 @ 1 GHz  
-16-bit DDR3-800  
+32 KB data L1 cache (128 sets × 4 ways × 64 bytes)  
+256 KB unified L2 cache (512 sets × 8 ways × 64 bytes)  
+16-bit DDR3-800 memory interface  
 
 <pre>
 tinymembench v0.4.9 (simple benchmark for memory throughput and latency)
