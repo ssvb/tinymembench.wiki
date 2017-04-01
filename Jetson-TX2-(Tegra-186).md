@@ -61,6 +61,14 @@ CPU architecture: 8
 CPU variant	: 0x1
 CPU part	: 0xd07
 CPU revision	: 3
+
+$ cat /sys/devices/system/cpu/cpu*/cpufreq/scaling_cur_freq 
+1881600
+2035200
+2035200
+1881600
+1881600
+1881600
 </pre>
 
 Denver:
