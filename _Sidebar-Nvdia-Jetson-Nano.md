@@ -1,6 +1,6 @@
 Kernel  4.9.140-tegra #1 SMP PREEMPT Wed Mar 13 00:32:22 PDT 2019 aarch64 GNU/Linux
 Under xorg, no compositor active, no browser or other cpu hogs.
-
+```
 tinymembench v0.4.9 (simple benchmark for memory thr
 
 ==========================================================================
@@ -130,3 +130,4 @@ block size : single random read / dual random read, [MADV_HUGEPAGE]
   16777216 :  139.5 ns          /   161.2 ns 
   33554432 :  147.2 ns          /   163.6 ns 
   67108864 :  154.0 ns          /   167.6 ns 
+```
