@@ -1,3 +1,4 @@
+```
 #Linux armbian 4.4.194-rk322x #3 SMP Thu May 6 22:00:38 UTC 2021 armv7l armv7l armv7l GNU/Linux
 tinymembench v0.4.9 (simple benchmark for memory throughput and latency)
 
@@ -134,3 +135,4 @@ block size : single random read / dual random read
   16777216 :  159.0 ns          /   198.4 ns 
   33554432 :  171.4 ns          /   219.7 ns 
   67108864 :  193.1 ns          /   262.7 ns 
+```
