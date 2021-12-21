@@ -1,3 +1,31 @@
+# cat proc/cpuinfo
+```
+processor	: 0
+model name	: ARMv7 Processor rev 1 (v7l)
+BogoMIPS	: 1987.37
+Features	: half thumb fastmult vfp edsp thumbee neon vfpv3 tls vfpd32 
+CPU implementer	: 0x41
+CPU architecture: 7
+CPU variant	: 0x4
+CPU part	: 0xc09
+CPU revision	: 1
+
+processor	: 1
+model name	: ARMv7 Processor rev 1 (v7l)
+BogoMIPS	: 1993.93
+Features	: half thumb fastmult vfp edsp thumbee neon vfpv3 tls vfpd32 
+CPU implementer	: 0x41
+CPU architecture: 7
+CPU variant	: 0x4
+CPU part	: 0xc09
+CPU revision	: 1
+
+Hardware	: Altera SOCFPGA Arria10
+Revision	: 0000
+Serial		: 0000000000000000
+```
+
+```
 tinymembench v0.4.9 (simple benchmark for memory throughput and latency)
 
 ==========================================================================
@@ -102,4 +130,5 @@ block size : single random read / dual random read
    8388608 :  206.0 ns          /   258.6 ns 
   16777216 :  220.1 ns          /   276.1 ns 
   33554432 :  236.7 ns          /   301.5 ns 
-  67108864 :  256.0 ns          /   340.8 ns 
+  67108864 :  256.0 ns          /   340.8 ns
+```
