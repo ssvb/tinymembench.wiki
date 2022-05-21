@@ -1,4 +1,4 @@
-2×16GB DDR4 3600 MHz (timings will be added later)
+2×16GB DDR4 3600 MHz (18-22-22-39)
 ```
 tinymembench v0.4.9 (simple benchmark for memory throughput and latency)
 
