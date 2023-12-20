@@ -1,3 +1,4 @@
+```
 tinymembench v0.4.9 (simple benchmark for memory throughput and latency)
 
 ==========================================================================
@@ -128,3 +129,4 @@ block size : single random read / dual random read, [MADV_HUGEPAGE]
   16777216 :   16.9 ns          /    23.9 ns 
   33554432 :   60.1 ns          /    89.6 ns 
   67108864 :   90.2 ns          /   118.1 ns 
+```
