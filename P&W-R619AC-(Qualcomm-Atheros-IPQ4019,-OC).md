@@ -33,7 +33,7 @@ Serial		: 0000000000000000
 
 ```
 
-# tinymembench
+\# tinymembench
 ```
 tinymembench v0.4.9 (simple benchmark for memory throughput and latency)
 
