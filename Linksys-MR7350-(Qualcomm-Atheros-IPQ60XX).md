@@ -10,41 +10,17 @@ Linux MR7350 6.1.82 #0 SMP Fri Mar 29 00:16:13 2024 aarch64 GNU/Linux
 ```
 count=600545 us50=19894 us250=100266 diff=80372 cpu_MHz=1494.413
 ```
-\# lscpu
+\# cat /proc/cpuinfo
 ```
-Architecture:             aarch64
-  CPU op-mode(s):         32-bit, 64-bit
-  Byte Order:             Little Endian
-CPU(s):                   4
-  On-line CPU(s) list:    0-3
-Vendor ID:                Qualcomm
-  Model name:             Kryo-V2
-    Model:                4
-    Thread(s) per core:   1
-    Core(s) per cluster:  4
-    Socket(s):            -
-    Cluster(s):           1
-    Stepping:             0xa
-    CPU(s) scaling MHz:   70%
-    CPU max MHz:          1512.0000
-    CPU min MHz:          864.0000
-    BogoMIPS:             48.00
-    Flags:                fp asimd evtstrm aes pmull sha1 sha2 crc32 cpuid
-Vulnerabilities:          
-  Gather data sampling:   Not affected
-  Itlb multihit:          Not affected
-  L1tf:                   Not affected
-  Mds:                    Not affected
-  Meltdown:               Not affected
-  Mmio stale data:        Not affected
-  Reg file data sampling: Not affected
-  Retbleed:               Not affected
-  Spec rstack overflow:   Not affected
-  Spec store bypass:      Vulnerable
-  Spectre v1:             Mitigation; __user pointer sanitization
-  Spectre v2:             Not affected
-  Srbds:                  Not affected
-  Tsx async abort:        Not affected
+...
+processor	: 3
+BogoMIPS	: 48.00
+Features	: fp asimd evtstrm aes pmull sha1 sha2 crc32 cpuid
+CPU implementer	: 0x51
+CPU architecture: 8
+CPU variant	: 0xa
+CPU part	: 0x801
+CPU revision	: 4
 ```
 \# tinymembench
 ```
