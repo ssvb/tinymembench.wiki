@@ -1,5 +1,7 @@
 **Device: Linksys MR7350 1.0, OpenWRT SNAPSHOT**
 
+CONFIG_EXTRA_OPTIMIZATION="-pipe -O3 -mcpu=cortex-a73+crypto+aes+sha2 -mtune=cortex-a73"
+
 \# uname -a
 ```
 Linux MR7350 6.1.82 #0 SMP Fri Mar 29 00:16:13 2024 aarch64 GNU/Linux
