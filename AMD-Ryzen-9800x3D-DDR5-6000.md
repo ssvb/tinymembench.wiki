@@ -1,4 +1,5 @@
 2x 16GB Lexar 6000Mt 26-36-36-68 9800x3D at stock speed,LAVD governor linux 7.1.3
+```
 
 ==========================================================================
 == Memory bandwidth tests                                               ==
@@ -86,3 +87,4 @@ block size : single random read / dual random read, [MADV_HUGEPAGE]
   16777216 :    8.9 ns          /     9.8 ns 
   33554432 :    9.2 ns          /     9.9 ns 
   67108864 :    9.2 ns          /     9.9 ns 
+```
